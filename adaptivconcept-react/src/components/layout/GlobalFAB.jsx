@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { Mail, Bot, X, ChevronRight, MessageCircle, Zap, Settings2 } from "lucide-react";
 import { useTheme } from "../../context/ThemeContext";
@@ -18,6 +19,7 @@ const FAB_PRIMARY = "#fd3b12";
  */
 const GlobalFAB = ({ show = true, customActions = [], onOpenSettings }) => {
   const { themeColor } = useTheme();
+  const navigate = useNavigate();
   const [isOpen, setIsOpen] = useState(false);
   const [openSection, setOpenSection] = useState(null);
 
@@ -37,7 +39,7 @@ const GlobalFAB = ({ show = true, customActions = [], onOpenSettings }) => {
       label: "Open AICodex Lab",
       color: "#bc13fe",
       onClick: () => {
-        window.location.href = "/labs/aicodex";
+        navigate("/labs/aicodex");
       },
     },
     {
@@ -50,7 +52,7 @@ const GlobalFAB = ({ show = true, customActions = [], onOpenSettings }) => {
         if (contactSection) {
           contactSection.scrollIntoView({ behavior: "smooth" });
         } else {
-          window.location.href = "/#contact";
+          navigate("/contact");
         }
       },
     },
@@ -191,24 +193,6 @@ const GlobalFAB = ({ show = true, customActions = [], onOpenSettings }) => {
                       </span>
                     </span>
                     <ChevronRight size={14} className="text-low" />
-                  </button>
-
-                  <button
-                    type="button"
-                    disabled
-                    className="w-full flex items-center gap-3 p-3 rounded-xl opacity-40 cursor-not-allowed bg-white/5"
-                  >
-                    <span
-                      className="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center shrink-0"
-                    >
-                      <Settings2 size={15} />
-                    </span>
-                    <span className="flex-1 text-left">
-                      <span className="block text-sm font-bold text-high">Agent Config</span>
-                      <span className="block text-[10px] text-low uppercase tracking-wider">
-                        Coming soon
-                      </span>
-                    </span>
                   </button>
                 </div>
               </AccordionSection>
