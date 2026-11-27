@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from "react";
+import { createPortal } from "react-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   Search,
@@ -17,6 +18,13 @@ import {
   HandCoins,
   Gamepad2,
   ExternalLink,
+  User,
+  Phone,
+  Mail,
+  X,
+  CheckCircle2,
+  AlertCircle,
+  Loader2,
 } from "lucide-react";
 import BrandIcon from "../components/BrandIcon";
 import { useTheme } from "../context/ThemeContext";
@@ -24,12 +32,27 @@ import { Link } from "react-router-dom";
 import projectsDataLocal from "../data/projects.json";
 import { getProjects } from "../utils/dataStore";
 import { getProjectImage } from "../utils/projectMedia";
+import { submitToNetlify } from "../utils/form";
+
+const INITIAL_COLLAB_FORM = {
+  name: "",
+  contact: "",
+  email: "",
+  concept: "",
+  referenceLinks: "",
+  stackTags: "",
+  targetDate: "",
+  "bot-field": "",
+};
 
 const ProjectBoard = () => {
   const [activeCategory, setActiveCategory] = useState("All");
   const [searchQuery, setSearchQuery] = useState("");
   const [projectsData, setProjectsData] = useState(projectsDataLocal);
   const [isFormOpen, setIsFormOpen] = useState(false);
+  const [collabForm, setCollabForm] = useState(INITIAL_COLLAB_FORM);
+  const [collabStatus, setCollabStatus] = useState("idle"); // idle | submitting | success | error
+  const [collabError, setCollabError] = useState("");
   const {
     themeColor,
     activeFontFamily,
@@ -40,6 +63,58 @@ const ProjectBoard = () => {
   useEffect(() => {
     getProjects().then(setProjectsData);
   }, []);
+
+  useEffect(() => {
+    if (!isFormOpen) return undefined;
+    const handleKeyDown = (e) => {
+      if (e.key === "Escape") {
+        setIsFormOpen(false);
+      }
+    };
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [isFormOpen]);
+
+  const handleCollabChange = (e) => {
+    const { name, value } = e.target;
+    setCollabForm((prev) => ({ ...prev, [name]: value }));
+  };
+
+  const handleCollaborateSubmit = async (e) => {
+    e.preventDefault();
+    setCollabStatus("submitting");
+    setCollabError("");
+
+    const subject = collabForm.stackTags.trim()
+      ? `Collaboration Request (${collabForm.stackTags.trim()})`
+      : `Collaboration Request from ${collabForm.name.trim() || "Visitor"}`;
+
+    try {
+      await submitToNetlify("contact", {
+        name: collabForm.name,
+        contact: collabForm.contact,
+        email: collabForm.email,
+        subject,
+        message: collabForm.concept,
+        referenceLinks: collabForm.referenceLinks,
+        stackTags: collabForm.stackTags,
+        targetDate: collabForm.targetDate,
+        "bot-field": collabForm["bot-field"],
+        source: "/projects (Collaborate Modal)",
+      });
+      setCollabStatus("success");
+      setCollabForm(INITIAL_COLLAB_FORM);
+      setTimeout(() => setCollabStatus("idle"), 5000);
+    } catch (err) {
+      setCollabStatus("error");
+      setCollabError(err?.message || "Failed to send collaboration request.");
+    }
+  };
 
   const categories = [
     "All",
@@ -333,80 +408,22 @@ const ProjectBoard = () => {
                   <h3 className="text-2xl font-bold text-high mb-2">
                     Collaborate
                   </h3>
-                  <p className="text-low text-sm leading-relaxed mb-6">
-                    Have an architectural challenge or a high-octane idea? Let's
-                    engineer it.
+                  <p className="text-low text-sm leading-relaxed mb-6 flex-grow">
+                    Have an architectural challenge or a high-octane idea? Let&apos;s
+                    engineer it together.
                   </p>
 
-                  <AnimatePresence>
-                    {!isFormOpen && (
-                      <motion.button
-                        initial={{ opacity: 0, y: 10 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        exit={{ opacity: 0, scale: 0.95 }}
-                        onClick={() => setIsFormOpen(true)}
-                        className="flex items-center justify-center gap-2 w-full py-4 rounded-xl border border-white/10 text-low font-bold hover:text-high hover:border-adaptiv-orange/30 transition-all group/btn mb-4"
-                      >
-                        Define Project <ChevronRight size={18} className="group-hover/btn:translate-x-1 transition-transform" />
-                      </motion.button>
-                    )}
-                  </AnimatePresence>
-
-                  <AnimatePresence>
-                    {isFormOpen && (
-                      <motion.div 
-                        initial={{ height: 0, opacity: 0 }}
-                        animate={{ height: "auto", opacity: 1 }}
-                        exit={{ height: 0, opacity: 0 }}
-                        className="overflow-hidden flex flex-col flex-grow"
-                      >
-                        {/* Scrollable Form Container */}
-                        <div className="flex-grow overflow-y-auto max-h-[180px] no-scrollbar pr-2 mb-6 space-y-4">
-                          <div className="relative">
-                            <FileText className="absolute left-3 top-3 text-low/50" size={16} />
-                            <textarea
-                              placeholder="Core Concept / Idea..."
-                              className="w-full bg-white/5 border border-white/10 rounded-xl pl-10 pr-4 py-2.5 text-sm text-high focus:border-adaptiv-orange/40 outline-none transition-all resize-none font-poppins"
-                              rows="2"
-                            />
-                          </div>
-                          <div className="relative">
-                            <Link2 className="absolute left-3 top-1/2 -translate-y-1/2 text-low/50" size={16} />
-                            <input
-                              type="url"
-                              placeholder="Reference Links..."
-                              className="w-full bg-white/5 border border-white/10 rounded-xl pl-10 pr-4 py-2.5 text-sm text-high focus:border-adaptiv-orange/40 outline-none transition-all font-poppins"
-                            />
-                          </div>
-                          <div className="relative">
-                            <Hash className="absolute left-3 top-1/2 -translate-y-1/2 text-low/50" size={16} />
-                            <input
-                              type="text"
-                              placeholder="Stack Tags (e.g. React, LLM)"
-                              className="w-full bg-white/5 border border-white/10 rounded-xl pl-10 pr-4 py-2.5 text-sm text-high focus:border-adaptiv-orange/40 outline-none transition-all font-poppins"
-                            />
-                          </div>
-                          <div className="relative">
-                            <Calendar className="absolute left-3 top-1/2 -translate-y-1/2 text-low/50" size={16} />
-                            <input
-                              type="date"
-                              className="w-full bg-white/5 border border-white/10 rounded-xl pl-10 pr-4 py-2.5 text-sm text-high focus:border-adaptiv-orange/40 outline-none transition-all font-poppins"
-                            />
-                          </div>
-                        </div>
-
-                        <button
-                          className="flex items-center justify-center gap-2 w-full py-3 mt-auto rounded-xl font-bold btn-adaptive-hover transition-all shadow-lg shadow-adaptiv-orange/20"
-                          style={{
-                            backgroundColor: "var(--theme-color)",
-                            color: "var(--on-theme-text, #ffffff)",
-                          }}
-                        >
-                          Deploy Request <Send size={18} />
-                        </button>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setCollabError("");
+                      if (collabStatus !== "submitting") setCollabStatus("idle");
+                      setIsFormOpen(true);
+                    }}
+                    className="flex items-center justify-center gap-2 w-full py-4 mt-auto rounded-xl border border-theme bg-white/5 text-high font-bold hover:border-adaptiv-orange/40 btn-adaptive-hover transition-all group/btn"
+                  >
+                    Define Project <ChevronRight size={18} className="group-hover/btn:translate-x-1 transition-transform" />
+                  </button>
                 </div>
               </div>
             </motion.div>
@@ -584,6 +601,333 @@ const ProjectBoard = () => {
           ))}
         </AnimatePresence>
       </div>
+
+      {typeof document !== "undefined" &&
+        createPortal(
+          <AnimatePresence>
+            {isFormOpen && (
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/75 backdrop-blur-md overflow-y-auto"
+                onClick={() => setIsFormOpen(false)}
+                role="dialog"
+                aria-modal="true"
+                aria-labelledby="collaborate-modal-title"
+              >
+                <motion.div
+                  initial={{ opacity: 0, scale: 0.95, y: 20 }}
+                  animate={{ opacity: 1, scale: 1, y: 0 }}
+                  exit={{ opacity: 0, scale: 0.95, y: 20 }}
+                  transition={{ duration: 0.25 }}
+                  onClick={(e) => e.stopPropagation()}
+                  className="glass-card rounded-[32px] md:rounded-[48px] p-6 sm:p-10 w-full max-w-2xl relative overflow-hidden border border-theme shadow-2xl my-auto"
+                >
+                  <div
+                    className="absolute bottom-0 left-0 w-64 h-64 bg-adaptiv-orange/10 blur-[100px] -ml-32 -mb-32 pointer-events-none"
+                  />
+                  <div
+                    className="absolute top-0 right-0 w-48 h-48 blur-[90px] -mr-20 -mt-20 pointer-events-none"
+                    style={{ backgroundColor: `${themeColor.value}22` }}
+                  />
+
+                  <div className="relative z-10">
+                    <div className="flex items-start justify-between gap-4 mb-6">
+                      <div>
+                        <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full glass-theme text-[10px] font-black uppercase tracking-[0.25em] border border-theme mb-3">
+                          <span className="w-2 h-2 rounded-full bg-adaptiv-orange animate-pulse" />
+                          Open Mission
+                        </span>
+                        <h2
+                          id="collaborate-modal-title"
+                          className="text-2xl sm:text-4xl font-comfortaa font-bold tracking-tight"
+                          style={{ color: "var(--text-h)" }}
+                        >
+                          Define Your{" "}
+                          <span
+                            style={{
+                              color:
+                                themeColor.washType === "coal"
+                                  ? "#ffffff"
+                                  : themeColor.washType === "light"
+                                    ? "#111111"
+                                    : themeColor.value,
+                            }}
+                          >
+                            Collaboration
+                          </span>
+                        </h2>
+                        <p className="text-low text-sm mt-1 font-poppins">
+                          Share your contact details and project blueprint — sent directly to Thabang.
+                        </p>
+                      </div>
+
+                      <button
+                        type="button"
+                        onClick={() => setIsFormOpen(false)}
+                        aria-label="Close collaboration modal"
+                        className="p-2.5 rounded-2xl border border-theme bg-white/5 text-low hover:text-high transition-colors shrink-0"
+                      >
+                        <X size={20} />
+                      </button>
+                    </div>
+
+                    <form onSubmit={handleCollaborateSubmit} className="space-y-5">
+                      <input
+                        type="text"
+                        name="bot-field"
+                        value={collabForm["bot-field"]}
+                        onChange={handleCollabChange}
+                        tabIndex={-1}
+                        autoComplete="off"
+                        className="hidden"
+                        aria-hidden="true"
+                      />
+
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                        <div className="space-y-2">
+                          <label
+                            htmlFor="collab-name"
+                            className="text-[10px] font-black text-high uppercase tracking-[0.2em] ml-2 block"
+                          >
+                            Names
+                          </label>
+                          <div className="relative">
+                            <User
+                              className="absolute left-4 top-1/2 -translate-y-1/2 text-low/60 pointer-events-none"
+                              size={16}
+                            />
+                            <input
+                              id="collab-name"
+                              type="text"
+                              name="name"
+                              autoComplete="name"
+                              value={collabForm.name}
+                              onChange={handleCollabChange}
+                              required
+                              placeholder="Full Name / Organization"
+                              className="w-full bg-white/5 border border-theme rounded-2xl pl-11 pr-4 py-3.5 text-sm text-high placeholder:text-low/60 focus:border-adaptiv-orange/50 transition-all outline-none font-poppins"
+                              style={{ backgroundColor: "var(--input-bg)" }}
+                            />
+                          </div>
+                        </div>
+
+                        <div className="space-y-2">
+                          <label
+                            htmlFor="collab-contact"
+                            className="text-[10px] font-black text-high uppercase tracking-[0.2em] ml-2 block"
+                          >
+                            Contact Number / Handle
+                          </label>
+                          <div className="relative">
+                            <Phone
+                              className="absolute left-4 top-1/2 -translate-y-1/2 text-low/60 pointer-events-none"
+                              size={16}
+                            />
+                            <input
+                              id="collab-contact"
+                              type="tel"
+                              name="contact"
+                              autoComplete="tel"
+                              value={collabForm.contact}
+                              onChange={handleCollabChange}
+                              required
+                              placeholder="+27 82 000 0000 / WhatsApp"
+                              className="w-full bg-white/5 border border-theme rounded-2xl pl-11 pr-4 py-3.5 text-sm text-high placeholder:text-low/60 focus:border-adaptiv-orange/50 transition-all outline-none font-poppins"
+                              style={{ backgroundColor: "var(--input-bg)" }}
+                            />
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                        <div className="space-y-2">
+                          <label
+                            htmlFor="collab-email"
+                            className="text-[10px] font-black text-high uppercase tracking-[0.2em] ml-2 block"
+                          >
+                            Email Address
+                          </label>
+                          <div className="relative">
+                            <Mail
+                              className="absolute left-4 top-1/2 -translate-y-1/2 text-low/60 pointer-events-none"
+                              size={16}
+                            />
+                            <input
+                              id="collab-email"
+                              type="email"
+                              name="email"
+                              autoComplete="email"
+                              value={collabForm.email}
+                              onChange={handleCollabChange}
+                              required
+                              placeholder="email@example.com"
+                              className="w-full bg-white/5 border border-theme rounded-2xl pl-11 pr-4 py-3.5 text-sm text-high placeholder:text-low/60 focus:border-adaptiv-orange/50 transition-all outline-none font-poppins"
+                              style={{ backgroundColor: "var(--input-bg)" }}
+                            />
+                          </div>
+                        </div>
+
+                        <div className="space-y-2">
+                          <label
+                            htmlFor="collab-date"
+                            className="text-[10px] font-black text-high uppercase tracking-[0.2em] ml-2 block"
+                          >
+                            Target Date
+                          </label>
+                          <div className="relative">
+                            <Calendar
+                              className="absolute left-4 top-1/2 -translate-y-1/2 text-low/60 pointer-events-none"
+                              size={16}
+                            />
+                            <input
+                              id="collab-date"
+                              type="date"
+                              name="targetDate"
+                              value={collabForm.targetDate}
+                              onChange={handleCollabChange}
+                              className="w-full bg-white/5 border border-theme rounded-2xl pl-11 pr-4 py-3.5 text-sm text-high focus:border-adaptiv-orange/50 transition-all outline-none font-poppins"
+                              style={{ backgroundColor: "var(--input-bg)" }}
+                            />
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                        <div className="space-y-2">
+                          <label
+                            htmlFor="collab-tags"
+                            className="text-[10px] font-black text-high uppercase tracking-[0.2em] ml-2 block"
+                          >
+                            Stack Tags
+                          </label>
+                          <div className="relative">
+                            <Hash
+                              className="absolute left-4 top-1/2 -translate-y-1/2 text-low/60 pointer-events-none"
+                              size={16}
+                            />
+                            <input
+                              id="collab-tags"
+                              type="text"
+                              name="stackTags"
+                              value={collabForm.stackTags}
+                              onChange={handleCollabChange}
+                              placeholder="React, FastAPI, LLM..."
+                              className="w-full bg-white/5 border border-theme rounded-2xl pl-11 pr-4 py-3.5 text-sm text-high placeholder:text-low/60 focus:border-adaptiv-orange/50 transition-all outline-none font-poppins"
+                              style={{ backgroundColor: "var(--input-bg)" }}
+                            />
+                          </div>
+                        </div>
+
+                        <div className="space-y-2">
+                          <label
+                            htmlFor="collab-links"
+                            className="text-[10px] font-black text-high uppercase tracking-[0.2em] ml-2 block"
+                          >
+                            Reference Links
+                          </label>
+                          <div className="relative">
+                            <Link2
+                              className="absolute left-4 top-1/2 -translate-y-1/2 text-low/60 pointer-events-none"
+                              size={16}
+                            />
+                            <input
+                              id="collab-links"
+                              type="url"
+                              name="referenceLinks"
+                              value={collabForm.referenceLinks}
+                              onChange={handleCollabChange}
+                              placeholder="https://github.com/..."
+                              className="w-full bg-white/5 border border-theme rounded-2xl pl-11 pr-4 py-3.5 text-sm text-high placeholder:text-low/60 focus:border-adaptiv-orange/50 transition-all outline-none font-poppins"
+                              style={{ backgroundColor: "var(--input-bg)" }}
+                            />
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="space-y-2">
+                        <label
+                          htmlFor="collab-concept"
+                          className="text-[10px] font-black text-high uppercase tracking-[0.2em] ml-2 block"
+                        >
+                          Core Concept / Idea
+                        </label>
+                        <div className="relative">
+                          <FileText
+                            className="absolute left-4 top-4 text-low/60 pointer-events-none"
+                            size={16}
+                          />
+                          <textarea
+                            id="collab-concept"
+                            name="concept"
+                            value={collabForm.concept}
+                            onChange={handleCollabChange}
+                            required
+                            rows="4"
+                            placeholder="Describe the architectural challenge, goals, and deliverables..."
+                            className="w-full bg-white/5 border border-theme rounded-2xl pl-11 pr-4 py-3.5 text-sm text-high placeholder:text-low/60 focus:border-adaptiv-orange/50 transition-all outline-none resize-none font-poppins"
+                            style={{ backgroundColor: "var(--input-bg)" }}
+                          />
+                        </div>
+                      </div>
+
+                      {collabStatus === "success" && (
+                        <p className="flex items-center gap-2 text-sm font-semibold text-green-400">
+                          <CheckCircle2 size={16} /> Request sent to Thabang! I&apos;ll follow up shortly.
+                        </p>
+                      )}
+                      {collabStatus === "error" && (
+                        <p className="flex items-center gap-2 text-sm font-semibold text-red-400">
+                          <AlertCircle size={16} /> {collabError}
+                        </p>
+                      )}
+
+                      <div className="flex flex-col sm:flex-row items-center justify-end gap-3 pt-2">
+                        <button
+                          type="button"
+                          onClick={() => setIsFormOpen(false)}
+                          className="w-full sm:w-auto px-6 py-3.5 rounded-2xl border border-theme bg-white/5 text-low hover:text-high font-bold text-sm transition-all"
+                        >
+                          Cancel
+                        </button>
+                        <motion.button
+                          type="submit"
+                          whileHover={{ scale: 1.02 }}
+                          whileTap={{ scale: 0.98 }}
+                          disabled={collabStatus === "submitting"}
+                          className="w-full sm:w-auto px-8 py-3.5 rounded-2xl font-black text-sm flex items-center justify-center gap-2.5 min-w-[200px] transition-all disabled:opacity-60"
+                          style={{
+                            backgroundColor: themeColor.value,
+                            color:
+                              themeColor.onColor ||
+                              (themeColor.washType === "light" ? "#111111" : "#ffffff"),
+                            boxShadow: `0 16px 32px -10px ${themeColor.value}66`,
+                          }}
+                        >
+                          {collabStatus === "submitting" ? (
+                            <>
+                              Deploying... <Loader2 size={18} className="animate-spin" />
+                            </>
+                          ) : collabStatus === "success" ? (
+                            <>
+                              Request Sent <CheckCircle2 size={18} />
+                            </>
+                          ) : (
+                            <>
+                              Deploy Request <Send size={18} />
+                            </>
+                          )}
+                        </motion.button>
+                      </div>
+                    </form>
+                  </div>
+                </motion.div>
+              </motion.div>
+            )}
+          </AnimatePresence>,
+          document.body,
+        )}
     </motion.div>
   );
 };

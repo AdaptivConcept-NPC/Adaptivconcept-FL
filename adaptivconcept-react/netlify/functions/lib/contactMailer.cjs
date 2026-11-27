@@ -67,9 +67,13 @@ function validateSubmission(rawFields = {}) {
   }
 
   const name = normalizeText(rawFields.name, 160);
+  const contact = normalizeText(rawFields.contact || rawFields.phone, 120);
   const email = normalizeText(rawFields.email, 254);
   const subject = normalizeText(rawFields.subject, 240);
-  const message = normalizeText(rawFields.message, 5000);
+  const message = normalizeText(rawFields.message || rawFields.concept, 5000);
+  const referenceLinks = normalizeText(rawFields.referenceLinks, 500);
+  const stackTags = normalizeText(rawFields.stackTags, 240);
+  const targetDate = normalizeText(rawFields.targetDate, 40);
   const source = normalizeText(rawFields.source || "portfolio", 80);
 
   if (!name) {
@@ -87,9 +91,13 @@ function validateSubmission(rawFields = {}) {
     valid: true,
     data: {
       name,
+      contact,
       email,
       subject: subject || `New Portfolio Inquiry from ${name}`,
       message,
+      referenceLinks,
+      stackTags,
+      targetDate,
       source,
       submittedAt: new Date().toISOString(),
     },
@@ -98,15 +106,40 @@ function validateSubmission(rawFields = {}) {
 
 function buildEmailContent(submission) {
   const emailSubject = `[AdaptivConcept] ${submission.subject}`;
+  const optionalLines = [
+    submission.contact ? `Contact: ${submission.contact}` : null,
+    submission.referenceLinks ? `Reference Links: ${submission.referenceLinks}` : null,
+    submission.stackTags ? `Stack Tags: ${submission.stackTags}` : null,
+    submission.targetDate ? `Target Date: ${submission.targetDate}` : null,
+  ].filter(Boolean);
+
   const text = [
     `New contact form submission from ${submission.name} <${submission.email}>`,
     `Subject: ${submission.subject}`,
     `Source: ${submission.source}`,
     `Submitted At: ${submission.submittedAt}`,
+    ...optionalLines,
     "",
     "Message:",
     submission.message,
   ].join("\n");
+
+  const extraRows = [
+    submission.contact
+      ? `<tr><td style="padding: 8px 12px; background: #f3f4f6; font-weight: bold;">Contact</td><td style="padding: 8px 12px; border: 1px solid #e5e7eb;">${escapeHtml(submission.contact)}</td></tr>`
+      : "",
+    submission.referenceLinks
+      ? `<tr><td style="padding: 8px 12px; background: #f3f4f6; font-weight: bold;">Reference Links</td><td style="padding: 8px 12px; border: 1px solid #e5e7eb;">${escapeHtml(submission.referenceLinks)}</td></tr>`
+      : "",
+    submission.stackTags
+      ? `<tr><td style="padding: 8px 12px; background: #f3f4f6; font-weight: bold;">Stack Tags</td><td style="padding: 8px 12px; border: 1px solid #e5e7eb;">${escapeHtml(submission.stackTags)}</td></tr>`
+      : "",
+    submission.targetDate
+      ? `<tr><td style="padding: 8px 12px; background: #f3f4f6; font-weight: bold;">Target Date</td><td style="padding: 8px 12px; border: 1px solid #e5e7eb;">${escapeHtml(submission.targetDate)}</td></tr>`
+      : "",
+  ]
+    .filter(Boolean)
+    .join("\n        ");
 
   const html = `
     <div style="font-family: Arial, sans-serif; max-width: 640px; margin: 0 auto; color: #111827; line-height: 1.6;">
@@ -128,6 +161,7 @@ function buildEmailContent(submission) {
           <td style="padding: 8px 12px; background: #f3f4f6; font-weight: bold;">Submitted</td>
           <td style="padding: 8px 12px; border: 1px solid #e5e7eb;">${escapeHtml(submission.submittedAt)}</td>
         </tr>
+        ${extraRows}
       </table>
       <div style="padding: 16px; background: #f9fafb; border-left: 4px solid #ea580c; white-space: pre-wrap;">${escapeHtml(submission.message)}</div>
     </div>

@@ -195,7 +195,39 @@ async function runTests() {
     assert.equal(ignoredRes.statusCode, 200);
     assert.equal(JSON.parse(ignoredRes.body).ignored, true);
 
-    console.log("ALL_CONTACT_FUNCTION_TESTS_PASSED (8/8 scenarios verified for thabang.mposula@outlook.com)");
+    // 9. Project Board Collaborate Card submission via Resend
+    clearProviderEnv();
+    process.env.RESEND_API_KEY = "re_test_key";
+    process.env.RESEND_API_BASE = mock.baseUrl;
+
+    const collabRes = await contactFn.handler({
+      httpMethod: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({
+        name: "Maya Lin",
+        contact: "+27 82 555 0199",
+        email: "maya@studio.dev",
+        subject: "Collaboration Request (React, LLM)",
+        message: "Build an internal AI copilot for logistics ops.",
+        referenceLinks: "https://github.com/example/logistics-spec",
+        stackTags: "React, LLM",
+        targetDate: "2026-12-15",
+        source: "/projects (Collaborate Modal)",
+      }),
+    });
+    assert.equal(collabRes.statusCode, 200);
+    assert.equal(JSON.parse(collabRes.body).recipient, "thabang.mposula@outlook.com");
+    const collabReq = mock.capturedRequests.at(-1);
+    assert.deepEqual(collabReq.body.to, ["thabang.mposula@outlook.com"]);
+    assert.equal(collabReq.body.reply_to, "maya@studio.dev");
+    assert.match(collabReq.body.html, /Contact/);
+    assert.match(collabReq.body.html, /\+27 82 555 0199/);
+    assert.match(collabReq.body.html, /Reference Links/);
+    assert.match(collabReq.body.html, /React, LLM/);
+    assert.match(collabReq.body.text, /Contact: \+27 82 555 0199/);
+    assert.match(collabReq.body.text, /Target Date: 2026-12-15/);
+
+    console.log("ALL_CONTACT_FUNCTION_TESTS_PASSED (9/9 scenarios verified for thabang.mposula@outlook.com)");
   } finally {
     process.env = savedEnv;
     await mock.close();
