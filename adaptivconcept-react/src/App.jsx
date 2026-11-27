@@ -42,6 +42,7 @@ import Admin from './pages/Admin';
 import LabDetail from './pages/LabDetail';
 import Contact from './pages/Contact';
 import GamingArcade from './pages/GamingArcade';
+import NotFound from './pages/NotFound';
 // Individual Games
 import DigiArch from './pages/games/DigiArch';
 import LogicGrid from './pages/games/LogicGrid';
@@ -75,8 +76,10 @@ const RouteTitleUpdater = () => {
       document.title = "Dev Lab | AdaptivConcept FL";
     } else if (pathname.startsWith("/arcade/")) {
       document.title = "Arcade Game | AdaptivConcept FL";
+    } else if (pathname.startsWith("/invoicing")) {
+      document.title = "Invoicing | AdaptivConcept FL";
     } else {
-      document.title = "AdaptivConcept FL | Systems Developer & AI Engineer";
+      document.title = "404 | Page Not Found | AdaptivConcept FL";
     }
   }, [pathname]);
 
@@ -147,6 +150,9 @@ function App() {
                 <Route path="/invoicing/new" element={<ProtectedRoute><InvoiceEditor /></ProtectedRoute>} />
                 <Route path="/invoicing/:id/edit" element={<ProtectedRoute><InvoiceEditor /></ProtectedRoute>} />
                 <Route path="/invoicing/:id" element={<ProtectedRoute><InvoiceDetail /></ProtectedRoute>} />
+
+                {/* 404 Catch-all */}
+                <Route path="*" element={<NotFound />} />
 
               </Routes>
             </AnimatePresence>
