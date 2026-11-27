@@ -291,10 +291,10 @@ const PersonaCard = ({
       }}
       onHoverStart={handleHoverStart}
       onHoverEnd={handleHoverEnd}
-      className="absolute w-32 h-44 sm:w-44 sm:h-56 md:w-52 md:h-64 rounded-2xl border-2 border-white bg-white p-2 pb-8 shadow-[0_18px_35px_rgba(0,0,0,0.48)] cursor-pointer touch-manipulation pointer-events-auto focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+      className="absolute w-44 h-56 xl:w-52 xl:h-64 rounded-2xl border-2 border-white bg-white p-2 pb-8 shadow-[0_18px_35px_rgba(0,0,0,0.48)] cursor-pointer touch-manipulation pointer-events-auto focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
       style={{
-        top: "clamp(6.5rem, 10vw, 8rem)",
-        right: `calc(clamp(1.25rem, 4vw, 2rem) + ${(TOTAL - 1) * horizontalStep}px)`,
+        top: "clamp(6rem, 9vw, 7.5rem)",
+        right: `calc(5.25rem + ${(TOTAL - 1) * horizontalStep}px)`,
       }}
     >
       <img
@@ -376,7 +376,7 @@ const ProfilePersonasHero = () => {
     : deckOrder.filter((id) => id !== selectedPersonaId);
 
   return (
-    <div ref={rootRef} className="absolute inset-0 z-20 pointer-events-none" aria-label="Profile personas">
+    <div ref={rootRef} className="hidden lg:block absolute inset-0 z-20 pointer-events-none" aria-label="Profile personas">
       {personas.map((persona) => {
         const slot = visibleOrder.indexOf(persona.id);
         return (
@@ -395,6 +395,57 @@ const ProfilePersonasHero = () => {
           />
         );
       })}
+    </div>
+  );
+};
+
+export const ProfilePersonasReel = ({ className = "" }) => {
+  const [selectedId, setSelectedId] = useState(null);
+  const selectedPersona = personas.find((p) => p.id === selectedId) || null;
+
+  return (
+    <div className={`w-full ${className}`} aria-label="Profile personas reel">
+      <div className="flex items-center gap-3 overflow-x-auto snap-x snap-mandatory no-scrollbar py-2 px-1">
+        {[...personas].reverse().map((persona, index) => {
+          const isSelected = selectedId === persona.id;
+          return (
+            <button
+              key={persona.id}
+              type="button"
+              onClick={() => setSelectedId(isSelected ? null : persona.id)}
+              className={`relative shrink-0 snap-start w-28 h-36 sm:w-32 sm:h-40 rounded-2xl border-2 bg-white p-1.5 pb-6 shadow-xl transition-transform duration-300 text-left ${
+                isSelected
+                  ? "border-adaptiv-orange scale-105"
+                  : "border-white hover:scale-105"
+              }`}
+              style={{
+                transform: isSelected
+                  ? undefined
+                  : `rotate(${index % 2 === 0 ? -1.5 : 1.5}deg)`,
+              }}
+              aria-label={`Inspect ${persona.label}`}
+            >
+              <img
+                src={persona.src}
+                alt={persona.label}
+                className="w-full h-full object-cover rounded-xl"
+                loading="lazy"
+              />
+              <span className="absolute inset-x-1.5 bottom-1.5 text-[8px] font-black uppercase tracking-wider text-neutral-800 truncate block text-center">
+                {persona.label}
+              </span>
+            </button>
+          );
+        })}
+      </div>
+      {selectedPersona && (
+        <div className="mt-2 p-3 rounded-xl bg-black/70 border border-white/15 text-white text-xs leading-relaxed backdrop-blur-md">
+          <span className="font-bold uppercase tracking-wider text-adaptiv-orange block mb-0.5 text-[10px]">
+            {selectedPersona.label}
+          </span>
+          {selectedPersona.description}
+        </div>
+      )}
     </div>
   );
 };

@@ -15,6 +15,8 @@ import {
   FileText,
   PlusCircle,
   HandCoins,
+  Gamepad2,
+  ExternalLink,
 } from "lucide-react";
 import BrandIcon from "../components/BrandIcon";
 import { useTheme } from "../context/ThemeContext";
@@ -134,10 +136,10 @@ const ProjectBoard = () => {
       icon: <HandCoins size={24} />,
       status: "Finance / Sales ERP",
       statusColor: "green-500",
-      glowColor: "green-500",
+      glowColor: "bg-green-500/10",
       hoverGradient: "linear-gradient(135deg, rgba(60, 249, 22, 0.15) 0%, transparent 60%)",
       themeColor: "green-500",
-      path: "/labs/aicodex",
+      path: "/labs/prismfintech",
       shadowColor: "shadow-green-500/20",
       logoBg: "rgba(45, 249, 22, 0.2)",
       logoColor: "#16f938",
@@ -150,6 +152,33 @@ const ProjectBoard = () => {
         "fastapi",
         "typescript",
         "apiapp",
+        "github",
+      ],
+    },
+    {
+      id: "devarcade",
+      title: "Dev Arcade",
+      description:
+        "Browser-based engineering games for thinkers, artists, and problem-solvers: Flexbox, Logic Grid, Color Harmony, Pattern IQ, and Graph Flow.",
+      icon: <Gamepad2 size={24} />,
+      status: "Interactive Arcade",
+      statusColor: "cyan-400",
+      glowColor: "bg-cyan-500/10",
+      hoverGradient: "linear-gradient(135deg, rgba(0, 242, 255, 0.15) 0%, transparent 60%)",
+      themeColor: "cyan-400",
+      path: "/arcade",
+      ctaLabel: "Enter Arcade",
+      shadowColor: "shadow-cyan-500/20",
+      logoBg: "rgba(0, 242, 255, 0.2)",
+      logoColor: "#00f2ff",
+      badgeBg: "rgba(0, 242, 255, 0.18)",
+      badgeColor: "#22d3ee",
+      badgeBorder: "rgba(0, 242, 255, 0.35)",
+      hoverBorderClass: "hover:border-cyan-400/30",
+      brands: [
+        "react",
+        "javascript",
+        "vite",
         "github",
       ],
     },
@@ -272,7 +301,7 @@ const ProjectBoard = () => {
                         color: "var(--on-theme-text, #ffffff)",
                       }}
                     >
-                      Enter Lab <ChevronRight size={18} />
+                      {lab.ctaLabel || "Enter Lab"} <ChevronRight size={18} />
                     </Link>
                   </div>
                 </div>
@@ -514,17 +543,42 @@ const ProjectBoard = () => {
                   ))}
                 </div>
 
-                <Link
-                  to={`/projects/${project.id}`}
-                  className="w-full py-3.5 rounded-xl border border-theme text-high font-bold flex items-center justify-center gap-2 btn-adaptive-hover transition-all"
-                  style={{
-                    backgroundColor: "var(--theme-color)",
-                    color: "var(--on-theme-text, #ffffff)",
-                    borderColor: "transparent",
-                  }}
-                >
-                  Deep Dive <ChevronRight size={16} />
-                </Link>
+                <div className="flex gap-3">
+                  <Link
+                    to={`/projects/${project.id}`}
+                    className="flex-grow py-3.5 rounded-xl border border-theme text-high font-bold flex items-center justify-center gap-2 btn-adaptive-hover transition-all"
+                    style={{
+                      backgroundColor: "var(--theme-color)",
+                      color: "var(--on-theme-text, #ffffff)",
+                      borderColor: "transparent",
+                    }}
+                  >
+                    Deep Dive <ChevronRight size={16} />
+                  </Link>
+                  {project.liveUrl && project.liveUrl !== "#" && (
+                    project.liveUrl.startsWith("/") ? (
+                      <Link
+                        to={project.liveUrl}
+                        className="px-4 py-3.5 rounded-xl border border-theme bg-white/5 text-high font-bold flex items-center justify-center gap-1.5 btn-adaptive-hover transition-all"
+                        title="Open Live"
+                        aria-label={`Open ${project.title}`}
+                      >
+                        <ExternalLink size={16} />
+                      </Link>
+                    ) : (
+                      <a
+                        href={project.liveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="px-4 py-3.5 rounded-xl border border-theme bg-white/5 text-high font-bold flex items-center justify-center gap-1.5 btn-adaptive-hover transition-all"
+                        title="Live Demo"
+                        aria-label={`Open ${project.title} live demo`}
+                      >
+                        <ExternalLink size={16} />
+                      </a>
+                    )
+                  )}
+                </div>
               </div>
             </motion.div>
           ))}

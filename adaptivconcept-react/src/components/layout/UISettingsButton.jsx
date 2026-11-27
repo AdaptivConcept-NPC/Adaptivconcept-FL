@@ -3,7 +3,7 @@ import { motion } from "framer-motion";
 import { useTheme } from "../../context/ThemeContext";
 import { Palette } from "lucide-react";
 
-const UISettingsButton = ({ style, className, onClick }) => {
+const UISettingsButton = ({ style, className = "", onClick }) => {
   const { themeColor } = useTheme();
 
   const accentColor = themeColor.washType === "light" ? "#000" : "#fff";
@@ -11,9 +11,11 @@ const UISettingsButton = ({ style, className, onClick }) => {
 
   return (
     <motion.button
+      type="button"
       onClick={onClick}
       initial="initial"
       whileHover="hover"
+      aria-label="Open UI Settings"
       className={`flex flex-col items-center justify-start transition-colors duration-300 group ${className}`}
       variants={{
         initial: { height: 48 },

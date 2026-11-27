@@ -1,5 +1,5 @@
 import React, { useRef, useState, useEffect } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { motion, useScroll, useTransform } from "framer-motion";
 import {
   Terminal,
@@ -16,7 +16,7 @@ import { getProjectImage } from "../utils/projectMedia";
 import { submitToNetlify } from "../utils/form";
 import FLFontCarousel from "../components/FLFontCarousel";
 import HighlightCarousel from "../components/HighlightCarousel";
-import ProfilePersonasHero from "../components/ProfilePersonasHero";
+import ProfilePersonasHero, { ProfilePersonasReel } from "../components/ProfilePersonasHero";
 // import VideoIntroPreview from "../components/VideoIntroPreview";
 import Glitch from "../components/Glitch";
 // import { ChevronDown } from "lucide-react";
@@ -64,7 +64,7 @@ const ParallaxSection = React.forwardRef(({ children, index, total }, forwardedR
             scale,
             opacity,
           }}
-          className="w-full h-full flex items-center justify-center pt-20z"
+          className="w-full h-full flex items-center justify-center pt-16"
         >
           {children}
         </motion.div>
@@ -243,7 +243,7 @@ const Home = () => {
   };
 
   const heroPhrase = (
-    <span className="inline-block pl-8">
+    <span className="inline-block pl-6 sm:pl-8">
       <span
         className="italic transition-all duration-500 inline-block"
         style={heroPhraseStyle}
@@ -254,7 +254,7 @@ const Home = () => {
       <span className="relative inline-block">
         <span
           aria-hidden="true"
-          className="absolute -top-1 -left-8 text-[0.72em] leading-none opacity-80"
+          className="absolute -top-1 -left-6 sm:-left-8 text-[0.72em] leading-none"
           style={{
             color: "var(--theme-color)",
             fontFamily: activeFontFamily,
@@ -265,7 +265,7 @@ const Home = () => {
         </span>
         <span
           className="italic transition-all duration-500 inline-block"
-          style={{ ...heroPhraseStyle, marginLeft: "-10px" }}
+          style={{ ...heroPhraseStyle, marginLeft: "-6px" }}
         >
           Design <br />Engineer
         </span>
@@ -289,28 +289,23 @@ const Home = () => {
       {/* spacer / Intro Section */}
       <div
         ref={introRef}
-        className="main-hero min-h-screen flex flex-col items-center justify-center p-10 md:p-20 relative overflow-hidden"
+        className="main-hero min-h-screen flex flex-col justify-center px-6 sm:px-10 md:px-16 pt-24 pb-16 relative overflow-hidden"
       >
         <ProfilePersonasHero key={personaResetKey} />
 
-        <div className="relative z-10 w-full flex flex-col items-center gap-6 md:gap-12 mt-10 pt-10 md:pt-20">
-
-
-          <div className="relative flex flex-col items-center justify-end mt-24" style={{ width: "80%" }}>
+        <div className="relative z-10 w-full max-w-7xl mx-auto flex flex-col items-start gap-6">
+          <div className="w-full lg:max-w-[66%] flex flex-col items-start">
             <h1
-              className="text-4xl sm:text-5xl md:text-6xl font-comfortaa font-bold mb-10 tracking-tight me-auto leading-tight"
+              className="text-4xl sm:text-5xl md:text-6xl font-comfortaa font-bold mb-6 tracking-tight leading-tight mt-0"
               style={{ color: "var(--text-on-dark)" }}
             >
               <span className="terminal-cursor" aria-hidden="true"><span>F</span><span className="term-cursor-block" /></span>reelance<FLFontCarousel size="text-4xl sm:text-5xl md:text-6xl" className="inline-flex align-middle leading-none mx-1" />{" "}<br />
 
               {isGlitchEnabled ? (
                 <span
-                  className="relative inline-block -ml-8"
-                  aria-label="Agentic AI Engineer and Digital Architect"
+                  className="relative inline-block -ml-6 sm:-ml-8 mt-2"
+                  aria-label="Systems Developer and Design Engineer"
                 >
-                  <span aria-hidden="true" className="invisible pointer-events-none">
-                    {heroPhrase}
-                  </span>
                   <Glitch
                     intensity={glitchIntensity}
                     rotation={glitchRotation}
@@ -321,21 +316,23 @@ const Home = () => {
                     rgbShift={3}
                     blocks={0.3}
                     noise={0.22}
-                    style={{ position: "absolute", inset: 0 }}
                   >
                     {heroPhrase}
                   </Glitch>
                 </span>
               ) : (
-                <span className="relative inline-block -ml-8">
+                <span className="relative inline-block -ml-6 sm:-ml-8 mt-2">
                   {heroPhrase}
                 </span>
               )}
             </h1>
             <p
               ref={typingRef}
-              className="text-base sm:text-lg md:text-2xl font-poppins mb-14 max-w-3xl me-auto leading-relaxed"
-              style={{ color: "var(--text-on-dark)" }}
+              className="text-base sm:text-lg md:text-xl font-poppins mb-7 max-w-2xl leading-relaxed min-h-[4.5rem]"
+              style={{
+                color: "var(--text-on-dark)",
+                textShadow: "0 2px 14px rgba(0, 0, 0, 0.9)",
+              }}
             >
               {introText.slice(0, typedLength)}
               <span
@@ -351,25 +348,28 @@ const Home = () => {
 
             {/* Scroll Action */}
             <motion.button
+              type="button"
               onClick={scrollToHero}
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 1, duration: 1 }}
-              className="flex flex-col items-center gap-3 group cursor-pointer z-20 mb-10"
+              transition={{ delay: 0.4, duration: 0.8 }}
+              className="inline-flex items-center gap-3.5 group cursor-pointer z-20 px-4 py-2.5 rounded-2xl bg-black/45 hover:bg-black/65 backdrop-blur-sm border border-white/25 transition-all"
             >
-              <div className="w-9 h-14 rounded-full border-2 border-theme flex justify-center p-1.5 group-hover:border-adaptiv-orange transition-colors">
+              <div className="w-6 h-10 rounded-full border-2 border-white/60 flex justify-center p-1 group-hover:border-adaptiv-orange transition-colors">
                 <motion.div
-                  animate={{ y: [0, 16, 0] }}
+                  animate={{ y: [0, 10, 0] }}
                   transition={{ repeat: Infinity, duration: 2, ease: "easeInOut" }}
                   className="w-1.5 h-1.5 rounded-full bg-adaptiv-orange shadow-[0_0_8px_#ff4d00]"
                 />
               </div>
-              <span className="text-[10px] font-black uppercase tracking-[0.4em] text-low group-hover:text-adaptiv-orange transition-colors">
+              <span className="text-[11px] font-black uppercase tracking-[0.3em] text-white group-hover:text-adaptiv-orange transition-colors">
                 Enter Portfolio
               </span>
             </motion.button>
-          </div>
 
+            {/* Horizontal scrolling persona reel on smaller screens */}
+            <ProfilePersonasReel className="lg:hidden mt-6" />
+          </div>
         </div>
 
         {/* Scrolling expertise ticker strip */}
@@ -395,9 +395,9 @@ const Home = () => {
       {/* Section 1: Hero */}
       <div>
         <ParallaxSection index={0} total={sectionsCount}>
-          <div className="container mx-auto px-6 py-10 py-10Z">
+          <div className="container mx-auto px-6 py-10">
             <div
-              className="max-w-5xl px-6 mx-auto text-center glass-theme rounded-[32px] md:rounded-[60px] p-6 md:p-20 relative"
+              className="max-w-5xl px-6 mx-auto text-center glass-theme rounded-[32px] md:rounded-[60px] p-6 md:p-16 relative"
               style={{ opacity: 1 }}
             >
               <motion.div
@@ -406,15 +406,14 @@ const Home = () => {
                 transition={{ delay: 0.2, duration: 0.8 }}
               >
                 <div className="flex flex-col items-center justify-center gap-3">
-                  <div className="inline-block p-4 rounded-3xl bg-white/5 border border-white/10 backdrop-blur-xl mb-6 mx-auto">
-                    {/* <User size={48} style={{ color: themeColor.value }} /> */}
+                  <div className="inline-block p-4 rounded-3xl bg-white/5 border border-white/10 backdrop-blur-xl mb-4 mx-auto">
                     <img
                       src="/media/my-profile-pic-linkedin.jpg"
                       alt="LinkedIn Profile Picture - Thabang Mposula"
-                      className="w-100 h-100 rounded-full"
+                      className="w-28 h-28 md:w-36 md:h-36 rounded-full object-cover"
                     />
                   </div>
-                  <span className="inline- flexz flex-colz items-center gap-2 px-6 py-2 rounded-full glass-theme text-high text-sm font-vietnam mb-2">
+                  <span className="inline-flex flex-wrap items-center justify-center gap-2 px-6 py-2.5 rounded-full glass-theme text-high text-sm font-vietnam mb-2">
                     Hi, my name is <b>Thabang Mposula</b>, and I am a <b>Systems Developer</b> specializing in Full-Stack Web Design, Business Intelligence, Workflow Automation and Agentic AI.
                   </span>
                 </div>
@@ -458,9 +457,9 @@ const Home = () => {
 
       {/* Section 2: Strategy & Contact Form */}
       <ParallaxSection index={1} total={sectionsCount}>
-        <div ref={contactRef} className="container mx-auto px-6 py-10">
+        <div id="contact" ref={contactRef} className="container mx-auto px-6 py-10">
           <div
-            className="glass-theme rounded-[32px] md:rounded-[60px] p-6 md:py-20 md:ps-20 md:pe-6 relative overflow-hidden group"
+            className="glass-theme rounded-[32px] md:rounded-[60px] p-6 md:py-16 md:ps-16 md:pe-8 relative overflow-hidden group"
             style={{ opacity: 1 }}
           >
             {/* Subtle glow effect */}
@@ -469,7 +468,7 @@ const Home = () => {
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
               <div>
                 <h2
-                  className="text-3xl sm:text-4xl md:text-6xl font-bold mb-10 leading-tight transition-all duration-500"
+                  className="text-3xl sm:text-4xl md:text-6xl font-bold mb-8 leading-tight transition-all duration-500"
                   style={{
                     color: "var(--text-h)",
                     fontFamily: activeFontFamily,
@@ -488,23 +487,23 @@ const Home = () => {
                     Transformation
                   </span>
                 </h2>
-                <p className="text-base md:text-lg text-white font-poppins mb-16 leading-relaxed max-w-xl">
+                <p className="text-base md:text-lg text-mid font-poppins mb-12 leading-relaxed max-w-xl">
                   Leveraging deep expertise in public sector innovation and AI
                   research to help forward-thinking teams skip the prototype
                   phase and build production-ready systems.
                 </p>
 
-                <div className="space-y-10">
+                <div className="space-y-8">
                   {[
                     {
                       icon: <Terminal size={28} />,
                       title: "Business Intelligence & LLM OPS",
-                      desc: "Production-grade Graph, RAG and Agentic workflows for Management & Stategic Planning.",
+                      desc: "Production-grade Graph, RAG and Agentic workflows for Management & Strategic Planning.",
                     },
                     {
                       icon: <Cpu size={28} />,
                       title: "Business Core Architecture",
-                      desc: "Scalable React,ASP.Net, Laravel Web Applications & Cloud-First CI/CD Infrastructure.",
+                      desc: "Scalable React, ASP.NET, Laravel Web Applications & Cloud-First CI/CD Infrastructure.",
                     },
                     {
                       icon: <Rocket size={28} />,
@@ -512,18 +511,18 @@ const Home = () => {
                       desc: "Building immersive WebGL and high-fidelity user experiences for your business platform.",
                     },
                   ].map((service, i) => (
-                    <div key={i} className="flex gap-8 group/item">
+                    <div key={i} className="flex gap-6 group/item">
                       <div
-                        className="w-24 h-16 rounded-[22px] glass-theme glass-theme-hover flex items-center justify-center transition-all duration-500 shadow-inner"
+                        className="w-16 h-16 shrink-0 rounded-[22px] glass-theme glass-theme-hover flex items-center justify-center transition-all duration-500 shadow-inner"
                         style={{ color: accentColor }}
                       >
                         {service.icon}
                       </div>
                       <div>
-                        <h6 className="text-2xl font-bold text-white mb-2 tracking-tight group-hover/item:text-adaptiv-orange transition-colors">
+                        <h6 className="text-xl md:text-2xl font-bold text-high mb-2 tracking-tight group-hover/item:text-adaptiv-orange transition-colors">
                           {service.title}
                         </h6>
-                        <p className="text-white font-poppins">{service.desc}</p>
+                        <p className="text-low font-poppins">{service.desc}</p>
                       </div>
                     </div>
                   ))}
@@ -536,17 +535,16 @@ const Home = () => {
                   initial={{ opacity: 0, x: 20 }}
                   whileInView={{ opacity: 1, x: 0 }}
                   viewport={{ once: true }}
-                  className="rounded-[32px] md:rounded-[60px] glass-theme p-6 md:p-10 relative group overflow-hidden "
+                  className="rounded-[32px] md:rounded-[48px] glass-theme p-6 md:p-10 relative group overflow-hidden"
                 >
                   <div className="absolute -bottom-24 -left-24 w-[300px] h-[300px] bg-adaptiv-orange/5 blur-[80px] rounded-full group-hover:bg-adaptiv-orange/10 transition-all duration-1000"></div>
 
                   <div className="relative z-10">
                     <h3
-                      className="text-2xlmd:text-3xl font-comfortaa font-bold text-highz mb-2"
+                      className="text-2xl md:text-3xl font-comfortaa font-bold text-high mb-2"
                       style={{
                         fontFamily: activeFontFamily,
                         textShadow: "var(--heading-shadow)",
-                        // fontSize: `calc(0.2rem * ${activeFontScale})`,
                         fontSize: "calc(2.4rem)",
                         lineHeight: 1,
                       }}
@@ -561,7 +559,7 @@ const Home = () => {
                         Collaboration
                       </span>
                     </h3>
-                    <p className="text-low text-sm font-poppins mb-10">
+                    <p className="text-low text-sm font-poppins mb-8">
                       Ready to engineer the future? Drop a brief below.
                     </p>
 
@@ -570,7 +568,7 @@ const Home = () => {
                       method="POST"
                       data-netlify="true"
                       data-netlify-honeypot="bot-field"
-                      className="space-y-6"
+                      className="space-y-5"
                       onSubmit={handleSubmit}
                     >
                       <input type="hidden" name="form-name" value="contact" />
@@ -582,49 +580,54 @@ const Home = () => {
                       </p>
 
                       <div className="space-y-2">
-                        <label className="text-[10px] font-bold text-high uppercase tracking-[0.2em] ml-2">
+                        <label htmlFor="home-contact-name" className="text-[10px] font-bold text-high uppercase tracking-[0.2em] ml-2">
                           Identification
                         </label>
                         <input
+                          id="home-contact-name"
                           type="text"
                           name="name"
+                          autoComplete="name"
                           value={formState.name}
                           onChange={handleInputChange}
                           required
                           placeholder="Professional Name"
-                          className="w-full border border-theme rounded-2xl px-6 py-4 text-high placeholder:text-high/40 focus:border-adaptiv-orange/50 transition-all outline-none font-poppins"
+                          className="w-full border border-theme rounded-2xl px-6 py-4 text-high placeholder:text-low/60 focus:border-adaptiv-orange/50 transition-all outline-none font-poppins"
                           style={{ backgroundColor: "var(--input-bg)" }}
                         />
                       </div>
 
                       <div className="space-y-2">
-                        <label className="text-[10px] font-bold text-high uppercase tracking-[0.2em] ml-2">
+                        <label htmlFor="home-contact-email" className="text-[10px] font-bold text-high uppercase tracking-[0.2em] ml-2">
                           Communication Channel
                         </label>
                         <input
+                          id="home-contact-email"
                           type="email"
                           name="email"
+                          autoComplete="email"
                           value={formState.email}
                           onChange={handleInputChange}
                           required
                           placeholder="email@organization.com"
-                          className="w-full border border-theme rounded-2xl px-6 py-4 text-high placeholder:text-high/40 focus:border-adaptiv-orange/50 transition-all outline-none font-poppins"
+                          className="w-full border border-theme rounded-2xl px-6 py-4 text-high placeholder:text-low/60 focus:border-adaptiv-orange/50 transition-all outline-none font-poppins"
                           style={{ backgroundColor: "var(--input-bg)" }}
                         />
                       </div>
 
                       <div className="space-y-2">
-                        <label className="text-[10px] font-bold text-high uppercase tracking-[0.2em] ml-2">
+                        <label htmlFor="home-contact-message" className="text-[10px] font-bold text-high uppercase tracking-[0.2em] ml-2">
                           Mission Parameters
                         </label>
                         <textarea
+                          id="home-contact-message"
                           name="message"
                           value={formState.message}
                           onChange={handleInputChange}
                           required
                           rows="4"
                           placeholder="Describe the architectural challenge..."
-                          className="w-full border border-theme rounded-2xl px-6 py-4 text-high placeholder:text-high/40 focus:border-adaptiv-orange/50 transition-all outline-none font-poppins resize-none"
+                          className="w-full border border-theme rounded-2xl px-6 py-4 text-high placeholder:text-low/60 focus:border-adaptiv-orange/50 transition-all outline-none font-poppins resize-none"
                           style={{ backgroundColor: "var(--input-bg)" }}
                         ></textarea>
                       </div>
@@ -700,20 +703,23 @@ const Home = () => {
                   </div>{" "}
                   Masterpieces
                 </h3>
-                <p className="text-lg md:text-2xl text-white font-comfortaa">
+                <p className="text-lg md:text-2xl text-mid font-comfortaa">
                   Selected engineering feats and design systems.
                 </p>
               </div>
               <button
                 onClick={() => navigate("/projects")}
-                className="p-4 bg-white rounded-xl text-white font-bold hover:scale-105 hover:shadow-2xl btn-adaptive-hover transition-all flex items-center gap-3"
-                // className="group flex items-center gap-3 font-bold text-xl transition-colors duration-300 hover:text-hover-bg"
-                style={{ color: accentColor, fontSize: "14px" }}
+                className="px-6 py-4 rounded-xl font-bold hover:scale-105 hover:shadow-2xl btn-adaptive-hover transition-all flex items-center gap-3 shrink-0"
+                style={{
+                  backgroundColor: "var(--theme-color)",
+                  color: "var(--on-theme-text, #ffffff)",
+                  fontSize: "14px",
+                }}
               >
                 Explore Full Lab{" "}
                 <ChevronRight
-                  size={24}
-                  className="group-hover:translate-x-2 transition-transform duration-300"
+                  size={20}
+                  className="group-hover:translate-x-1 transition-transform duration-300"
                 />
               </button>
             </div>
@@ -744,25 +750,40 @@ const Home = () => {
                         </span>
                       </div>
                       <div className="flex gap-2">
-                        <a
-                          href={project.githubUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="text-low hover:text-adaptiv-orange transition-colors"
-                          title="View Source"
-                        >
-                          <i className="bi bi-github text-lg"></i>
-                        </a>
-                        {project.liveUrl !== "#" && (
+                        {project.githubUrl && (
                           <a
-                            href={project.liveUrl}
+                            href={project.githubUrl}
                             target="_blank"
                             rel="noopener noreferrer"
                             className="text-low hover:text-adaptiv-orange transition-colors"
-                            title="Live Demo"
+                            title="View Source"
+                            aria-label={`${project.title} GitHub repository`}
                           >
-                            <ExternalLink size={18} />
+                            <i className="bi bi-github text-lg"></i>
                           </a>
+                        )}
+                        {project.liveUrl && project.liveUrl !== "#" && (
+                          project.liveUrl.startsWith("/") ? (
+                            <Link
+                              to={project.liveUrl}
+                              className="text-low hover:text-adaptiv-orange transition-colors"
+                              title="Live Demo"
+                              aria-label={`${project.title} Live Demo`}
+                            >
+                              <ExternalLink size={18} />
+                            </Link>
+                          ) : (
+                            <a
+                              href={project.liveUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="text-low hover:text-adaptiv-orange transition-colors"
+                              title="Live Demo"
+                              aria-label={`${project.title} Live Demo`}
+                            >
+                              <ExternalLink size={18} />
+                            </a>
+                          )
                         )}
                       </div>
                     </div>
@@ -778,13 +799,13 @@ const Home = () => {
                     </h4>
 
                     {project.subtitle && (
-                      <p className="text-[10px] font-bold text-adaptiv-orange uppercase tracking-[0.2em] mb-4 opacity-80">
+                      <p className="text-[10px] font-bold text-adaptiv-orange uppercase tracking-[0.2em] mb-4">
                         {project.subtitle}
                       </p>
                     )}
 
                     {/* Description */}
-                    <p className="text-white text-sm leading-relaxed mb-8 flex-grow line-clamp-3">
+                    <p className="text-mid text-sm leading-relaxed mb-8 flex-grow line-clamp-3">
                       {project.description}
                     </p>
 

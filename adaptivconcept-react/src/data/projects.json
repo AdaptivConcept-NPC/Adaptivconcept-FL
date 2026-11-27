@@ -319,8 +319,27 @@
       "POS"
     ],
     "isHero": true,
-    "githubUrl": "",
-    "liveUrl": "/lab/prismfintech",
-    "detailedStory": ""
+    "githubUrl": "https://github.com/iarxii/Prism-Ledger-FinTech",
+    "liveUrl": "/labs/prismfintech",
+    "detailedStory": "PrismFinTech ERP unifies general ledger accounting, Point-of-Sale operations, executive cashflow telemetry, and RESTful enterprise integrations inside a responsive React & FastAPI architecture."
+  },
+  {
+    "id": "dev-arcade",
+    "title": "Dev Arcade",
+    "subtitle": "Interactive Engineering Mini-Games",
+    "description": "Browser-based puzzle suite for thinkers, artists, and problem-solvers featuring Digital Architect, Logic Grid, ChromaSync, PatternForge, and NodeFlow.",
+    "category": "Game Dev",
+    "image": "/media/project_images/devarcade/devarcade_banner.svg",
+    "tags": [
+      "React",
+      "Canvas",
+      "CSS Flexbox",
+      "Algorithms",
+      "Puzzles"
+    ],
+    "isHero": true,
+    "githubUrl": "https://github.com/iarxii/Adaptivconcept-FL",
+    "liveUrl": "/arcade",
+    "detailedStory": "Dev Arcade brings together five playable developer skill games—Digital Architect (CSS Flexbox), Logic Grid (constraint deduction), ChromaSync (RGB color harmony), PatternForge (sequence decoding), and NodeFlow (graph pathfinding)—with persistent local progress and leaderboard integration."
   }
 ]
