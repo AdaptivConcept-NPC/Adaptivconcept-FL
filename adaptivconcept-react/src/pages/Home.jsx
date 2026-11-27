@@ -8,7 +8,14 @@ import {
   ChevronRight,
   ExternalLink,
   FolderGit2,
+  BarChart3,
+  BrainCircuit,
+  ShieldCheck,
+  GitBranch,
 } from "lucide-react";
+import { SiReact, SiGithub } from "react-icons/si";
+import { FaMicrosoft } from "react-icons/fa";
+import { TbApi } from "react-icons/tb";
 import { useTheme } from "../context/ThemeContext";
 import projectsDataLocal from "../data/projects.json";
 import { getProjects } from "../utils/dataStore";
@@ -73,16 +80,16 @@ const ParallaxSection = React.forwardRef(({ children, index, total }, forwardedR
   );
 });
 
-const heroTickerLabels = [
-  "Systems Development",
-  "Business Analysis",
-  "AI & Data Intelligence Workflows",
-  "Frontend Web UI/UX",
-  "Secure Backend Business Logic",
-  "API Design",
-  "CI/CD DevOps",
-  "Microsoft 365 & Power Platform",
-  "Github Project Management",
+const heroTickerItems = [
+  { label: "Systems Development", SvgIcon: Terminal },
+  { label: "Business Analysis", SvgIcon: BarChart3 },
+  { label: "AI & Data Intelligence Workflows", SvgIcon: BrainCircuit },
+  { label: "Frontend Web UI/UX", SvgIcon: SiReact },
+  { label: "Secure Backend Business Logic", SvgIcon: ShieldCheck },
+  { label: "API Design", SvgIcon: TbApi },
+  { label: "CI/CD DevOps", SvgIcon: GitBranch },
+  { label: "Microsoft 365 & Power Platform", SvgIcon: FaMicrosoft },
+  { label: "Github Project Management", SvgIcon: SiGithub },
 ];
 
 const Home = () => {
@@ -378,12 +385,22 @@ const Home = () => {
             <div className="expertise-ticker-track flex items-center whitespace-nowrap">
               {[...Array(2)].map((_, dup) => (
                 <div key={dup} className="flex items-center shrink-0">
-                  {heroTickerLabels.map((label, i) => (
-                    <span key={`${dup}-${i}`} className="expertise-ticker-item">
-                      <span className="expertise-ticker-label">{label}</span>
-                      <span className="expertise-ticker-sep">✦</span>
-                    </span>
-                  ))}
+                  {heroTickerItems.map((item, i) => {
+                    const TickerSvgIcon = item.SvgIcon;
+                    return (
+                      <span key={`${dup}-${i}`} className="expertise-ticker-item">
+                        <span className="expertise-ticker-label inline-flex items-center gap-2">
+                          <TickerSvgIcon
+                            size={18}
+                            className="shrink-0"
+                            aria-hidden="true"
+                          />
+                          <span>{item.label}</span>
+                        </span>
+                        <span className="expertise-ticker-sep">✦</span>
+                      </span>
+                    );
+                  })}
                 </div>
               ))}
             </div>

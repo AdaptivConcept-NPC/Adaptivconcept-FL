@@ -108,11 +108,53 @@ const iconMap = {
   zebrabi: "/icons/zebrabi/Zebra BI logo landscape.png",
 };
 
+const techAnchorMap = {
+  react: "tech-react",
+  wordpress: "tech-php",
+  vscode: "tech-vscode",
+  github: "tech-terminal",
+  canva: "tech-canva",
+  illustrator: "tech-illustrator",
+  figma: "tech-figma",
+  php: "tech-php",
+  mysql: "tech-mysql",
+  docker: "tech-docker",
+  redis: "tech-mysql",
+  linux: "tech-linux",
+  azure: "tech-azure",
+  csharp: "tech-csharp",
+  python: "tech-python",
+  powerbi: "tech-powerbi",
+  postgresql: "tech-mysql",
+  tableau: "tech-powerbi",
+  zebrabi: "tech-powerbi",
+  powerautomate: "tech-powerautomate",
+  powerapps: "tech-powerapps",
+  m365: "tech-m365",
+  terminal: "tech-terminal",
+  api: "tech-api",
+  sqlserver: "tech-mysql",
+  firebase: "tech-mysql",
+  supabase: "tech-mysql",
+  ai: "tech-ai",
+  chatgpt: "tech-chatgpt",
+  claude: "tech-claude",
+  ollama: "tech-ollama",
+  copilot: "tech-m365",
+  "github-copilot": "tech-vscode",
+  cpanel: "tech-linux",
+};
+
 const HighlightCarousel = ({ className = "" }) => {
   const [index, setIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
+  const [isIconsHovered, setIsIconsHovered] = useState(false);
   const navigate = useNavigate();
   const { themeColor, activeFontFamily, activeFontScale } = useTheme();
+
+  useEffect(() => {
+    setIsIconsHovered(false);
+  }, [index]);
 
   useEffect(() => {
     if (isPaused) return;
@@ -143,7 +185,7 @@ const HighlightCarousel = ({ className = "" }) => {
 
   const current = highlights[index];
 
-  // Variants for the wave hover animation
+  // Variants for the entrance animation (never mixed with hover state)
   const containerVariants = {
     initial: {},
     animate: {
@@ -152,7 +194,6 @@ const HighlightCarousel = ({ className = "" }) => {
         delayChildren: 0.4,
       },
     },
-    hover: { transition: { staggerChildren: 0.1 } },
   };
 
   const iconVariants = {
@@ -167,19 +208,16 @@ const HighlightCarousel = ({ className = "" }) => {
         damping: 15,
       },
     },
-    hover: {
-      y: [0, -10, 0],
-      transition: {
-        duration: 0.6,
-        repeat: Infinity,
-        repeatType: "reverse",
-        ease: "easeInOut",
-      },
-    },
   };
 
   const handleTechClick = () => {
     navigate("/tech-wall");
+  };
+
+  const handleIconClick = (e, tech) => {
+    e.stopPropagation();
+    const anchor = techAnchorMap[tech];
+    navigate(anchor ? `/tech-wall#${anchor}` : "/tech-wall");
   };
 
   return (
@@ -260,21 +298,50 @@ const HighlightCarousel = ({ className = "" }) => {
                 variants={containerVariants}
                 initial="initial"
                 animate="animate"
-                whileHover="hover"
+                onMouseEnter={() => setIsIconsHovered(true)}
+                onMouseLeave={() => setIsIconsHovered(false)}
                 className="hidden md:flex items-center h-12 p-4"
               >
                 {current.techStack?.map((tech, i) => (
                   <motion.div
                     key={`${tech}-${i}`}
                     variants={iconVariants}
-                    className="relative group m-0"
+                    className="relative m-0"
                     style={{ zIndex: 10 + i }}
                   >
-                    <img
-                      src={iconMap[tech]}
-                      alt={tech}
-                      className="w-10 h-10 mx-4 object-contain drop-shadow-lg filter brightness-110 group-hover:scale-125 transition-transform duration-300"
-                    />
+                    <motion.button
+                      type="button"
+                      animate={
+                        isIconsHovered
+                          ? {
+                              y: [0, -10, 0],
+                              transition: {
+                                duration: 0.6,
+                                delay: i * 0.08,
+                                repeat: Infinity,
+                                repeatType: "reverse",
+                                ease: "easeInOut",
+                              },
+                            }
+                          : {
+                              y: 0,
+                              transition: {
+                                duration: 0.25,
+                                ease: "easeOut",
+                              },
+                            }
+                      }
+                      onClick={(e) => handleIconClick(e, tech)}
+                      className="group bg-transparent border-0 p-0 cursor-pointer focus:outline-none block"
+                      title={`View ${tech} approach`}
+                      aria-label={`View ${tech} approach on Tech Wall`}
+                    >
+                      <img
+                        src={iconMap[tech]}
+                        alt={tech}
+                        className="w-10 h-10 mx-4 object-contain drop-shadow-lg filter brightness-110 group-hover:scale-125 transition-transform duration-300"
+                      />
+                    </motion.button>
                   </motion.div>
                 ))}
               </motion.div>

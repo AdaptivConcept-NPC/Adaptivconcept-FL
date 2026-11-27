@@ -1,14 +1,38 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { useTheme } from "../context/ThemeContext";
 import { techApproachData } from "../data/tech-approach";
 import { ArrowLeft, Rocket } from "lucide-react";
-import { useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 
 const TechWall = () => {
   const { themeColor, currentFont, activeFontFamily, activeFontScale } =
     useTheme();
   const navigate = useNavigate();
+  const { hash } = useLocation();
+  const [highlightedId, setHighlightedId] = useState("");
+
+  useEffect(() => {
+    const targetId = hash ? hash.replace(/^#/, "") : "";
+    if (!targetId) return;
+
+    const timer = setTimeout(() => {
+      const el = document.getElementById(targetId);
+      if (el) {
+        el.scrollIntoView({ behavior: "smooth", block: "center" });
+        setHighlightedId(targetId);
+      }
+    }, 150);
+
+    const clearTimer = setTimeout(() => {
+      setHighlightedId("");
+    }, 3000);
+
+    return () => {
+      clearTimeout(timer);
+      clearTimeout(clearTimer);
+    };
+  }, [hash]);
 
   return (
     <div
@@ -82,14 +106,27 @@ const TechWall = () => {
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                {data.items.map((tech, i) => (
+                {data.items.map((tech, i) => {
+                  const isHighlighted = highlightedId === tech.id;
+                  return (
                   <motion.div
                     key={tech.name}
+                    id={tech.id}
                     initial={{ opacity: 0, y: 20 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                     transition={{ delay: i * 0.1 }}
-                    className="group relative backdrop-blur-3xl border border-theme rounded-[32px] p-8 hover:border-white/20 transition-all duration-500 glass-theme"
+                    className={`group relative backdrop-blur-3xl border rounded-[32px] p-8 hover:border-white/20 transition-all duration-500 glass-theme scroll-mt-32 ${
+                      isHighlighted ? "ring-2 ring-offset-2 ring-offset-transparent" : "border-theme"
+                    }`}
+                    style={
+                      isHighlighted
+                        ? {
+                            borderColor: themeColor.value,
+                            boxShadow: `0 0 32px ${themeColor.value}44`,
+                          }
+                        : undefined
+                    }
                   >
                     <div className="flex items-center gap-6 mb-8">
                       <div className="w-16 h-16 rounded-2xl bg-white /5 border border-white/5 flex items-center justify-center p-3 group-hover:scale-110 transition-transform duration-500">
@@ -113,7 +150,8 @@ const TechWall = () => {
                       style={{ backgroundColor: themeColor.value }}
                     ></div>
                   </motion.div>
-                ))}
+                  );
+                })}
               </div>
             </div>
           ))}
