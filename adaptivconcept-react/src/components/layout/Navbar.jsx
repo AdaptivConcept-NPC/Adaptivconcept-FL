@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { Link, useLocation } from "react-router-dom";
 import {
   Home,
@@ -21,11 +21,39 @@ const Navbar = ({ onOpenSettings }) => {
   const { themeColor, nextColor } = useTheme();
   const location = useLocation();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const navRef = useRef(null);
   const isActive = (path) => location.pathname === path;
+
+  useEffect(() => {
+    const el = navRef.current;
+    if (!el || typeof document === "undefined") return undefined;
+
+    const updateNavHeight = () => {
+      const height = el.getBoundingClientRect().height;
+      if (height > 0) {
+        document.documentElement.style.setProperty("--navbar-height", `${height}px`);
+      }
+    };
+
+    updateNavHeight();
+
+    let observer;
+    if (typeof ResizeObserver !== "undefined") {
+      observer = new ResizeObserver(updateNavHeight);
+      observer.observe(el);
+    }
+    window.addEventListener("resize", updateNavHeight);
+
+    return () => {
+      observer?.disconnect();
+      window.removeEventListener("resize", updateNavHeight);
+    };
+  }, []);
 
   return (
     <>
       <nav
+        ref={navRef}
         className="fixed top-0 left-0 w-full z-50 transition-all duration-500 border-b px-4 sm:px-6 xl:px-8 py-3"
         style={{
           backgroundColor: `var(--glass-bg)`,

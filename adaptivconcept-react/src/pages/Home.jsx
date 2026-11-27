@@ -296,7 +296,7 @@ const Home = () => {
       {/* spacer / Intro Section */}
       <div
         ref={introRef}
-        className="main-hero min-h-screen flex flex-col justify-center px-6 sm:px-10 md:px-16 pt-24 pb-16 relative overflow-hidden"
+        className="main-hero min-h-[calc(100vh-max(5vh,2.25rem))] flex flex-col justify-center px-6 sm:px-10 md:px-16 pt-24 pb-12 relative overflow-hidden"
       >
         <ProfilePersonasHero key={personaResetKey} />
 
@@ -378,35 +378,37 @@ const Home = () => {
             <ProfilePersonasReel className="lg:hidden mt-6" />
           </div>
         </div>
+      </div>
 
-        {/* Scrolling expertise ticker strip */}
-        <div className="absolute bottom-0 left-0 w-full pointer-events-none select-none" style={{ color: contrastColor }}>
-          <div className="expertise-ticker overflow-hidden w-full">
-            <div className="expertise-ticker-track flex items-center whitespace-nowrap">
-              {[...Array(2)].map((_, dup) => (
-                <div key={dup} className="flex items-center shrink-0">
-                  {heroTickerItems.map((item, i) => {
-                    const TickerSvgIcon = item.SvgIcon;
-                    return (
-                      <span key={`${dup}-${i}`} className="expertise-ticker-item">
-                        <span className="expertise-ticker-label inline-flex items-center gap-2">
-                          <TickerSvgIcon
-                            size={18}
-                            className="shrink-0"
-                            aria-hidden="true"
-                          />
-                          <span>{item.label}</span>
-                        </span>
-                        <span className="expertise-ticker-sep">✦</span>
+      {/* Scrolling expertise ticker strip — sits below hero and docks flush under Navbar on scroll */}
+      <div
+        className="sticky z-40 left-0 w-full pointer-events-none select-none"
+        style={{ top: "var(--navbar-height, 68px)", color: contrastColor }}
+      >
+        <div className="expertise-ticker overflow-hidden w-full">
+          <div className="expertise-ticker-track flex items-center whitespace-nowrap">
+            {[...Array(2)].map((_, dup) => (
+              <div key={dup} className="flex items-center shrink-0">
+                {heroTickerItems.map((item, i) => {
+                  const TickerSvgIcon = item.SvgIcon;
+                  return (
+                    <span key={`${dup}-${i}`} className="expertise-ticker-item">
+                      <span className="expertise-ticker-label inline-flex items-center gap-2">
+                        <TickerSvgIcon
+                          size={18}
+                          className="shrink-0"
+                          aria-hidden="true"
+                        />
+                        <span>{item.label}</span>
                       </span>
-                    );
-                  })}
-                </div>
-              ))}
-            </div>
+                      <span className="expertise-ticker-sep">✦</span>
+                    </span>
+                  );
+                })}
+              </div>
+            ))}
           </div>
         </div>
-
       </div>
 
       {/* Section 1: Hero */}
