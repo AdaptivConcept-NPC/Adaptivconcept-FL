@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { Link } from "react-router-dom";
 import { ChevronRight, ExternalLink, RotateCcw } from "lucide-react";
 import { motion } from "framer-motion";
 import FLFontCarousel from "./FLFontCarousel";
@@ -165,10 +166,10 @@ const Footer = () => {
 
                     <div className="flex-grow z-10 text-center sm:text-left">
                       <div className="flex flex-col">
-                        <h6 className="text-xl md:text-2xl font-bold text-white mb-0.5 font-comfortaa">
+                        <h6 className="text-xl md:text-2xl font-bold text-high mb-0.5 font-comfortaa">
                           Thabang Mposula
                         </h6>
-                        <p className="text-[#0077b5] text-[10px] font-black uppercase tracking-[0.2em] mb-4">
+                        <p className="text-[#38bdf8] text-[10px] font-black uppercase tracking-[0.2em] mb-4">
                           Founder & Senior Agentic AI Engineer
                         </p>
                       </div>
@@ -186,7 +187,7 @@ const Footer = () => {
                           href="https://www.linkedin.com/company/adaptivconcept-fl"
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="px-4 py-2 rounded-xl bg-white/5 border border-[#0077b5]/30 text-[#0077b5] text-[11px] font-bold uppercase tracking-wider hover:bg-[#0077b5]/10 transition-all flex items-center gap-2"
+                          className="px-4 py-2 rounded-xl bg-[#0077b5]/20 border border-[#38bdf8]/40 text-[#7dd3fc] text-[11px] font-bold uppercase tracking-wider hover:bg-[#0077b5]/30 transition-all flex items-center gap-2"
                         >
                           Company <ExternalLink size={12} />
                         </a>
@@ -250,10 +251,10 @@ const Footer = () => {
                 </div>
 
                 {/* Copyright */}
-                <p className="text-white/60 text-sm leading-relaxed mt-8 mx-auto md:mx-0 font-poppins font-medium mb-5">
+                <p className="text-white/85 text-sm leading-relaxed mt-8 mx-auto md:mx-0 font-poppins font-medium mb-5">
                   Engineering high-performance solutions for technical
                   excellence. <br />
-                  <span className="text-xs text-white/40">
+                  <span className="text-xs text-white/70">
                     © {new Date().getFullYear()} AdaptivConcept™ FL. All Rights
                     Reserved.
                   </span>
@@ -267,7 +268,7 @@ const Footer = () => {
             <div className="flex flex-col items-center md:items-end w-full">
               <button
                 onClick={handleResetPersonas}
-                className="group/reset flex items-center gap-2 text-[9px] font-black uppercase tracking-[0.25em] text-white/60 hover:text-adaptiv-orange transition-all mb-4 px-3 py-1.5 rounded-full border border-theme hover:border-adaptiv-orange bg-white/[0.03]"
+                className="group/reset flex items-center gap-2 text-[9px] font-black uppercase tracking-[0.25em] text-white/80 hover:text-adaptiv-orange transition-all mb-4 px-3 py-1.5 rounded-full border border-theme hover:border-adaptiv-orange bg-white/[0.06]"
               >
                 <RotateCcw
                   size={10}
@@ -292,7 +293,7 @@ const Footer = () => {
                   },
                   {
                     icon: <i className="bi bi-envelope-at text-xl"></i>,
-                    href: "mailto:contact@adaptivconcept.co.za",
+                    href: "mailto:thabang.mposula@outlook.com",
                     title: "Email",
                   },
                   {
@@ -301,22 +302,35 @@ const Footer = () => {
                     title: "LinkedIn",
                   },
                   {
-                    icon: <i className="bi bi-whatsapp text-xl"></i>,
-                    href: "https://wa.me/#",
-                    title: "WhatsApp",
+                    icon: <i className="bi bi-chat-dots text-xl"></i>,
+                    to: "/contact",
+                    title: "Project Brief",
                   },
-                ].map((social, i) => (
-                  <a
-                    key={i}
-                    href={social.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="w-12 h-12 rounded-2xl bg-white/5 border border-theme flex items-center justify-center text-white/80 hover:bg-hover-bg hover:text-hover-text hover:border-hover-bg hover:-translate-y-1 transition-all duration-300 shadow-xl"
-                    title={social.title}
-                  >
-                    {social.icon}
-                  </a>
-                ))}
+                ].map((social, i) =>
+                  social.to ? (
+                    <Link
+                      key={i}
+                      to={social.to}
+                      className="w-12 h-12 rounded-2xl bg-white/10 border border-theme flex items-center justify-center text-white hover:bg-hover-bg hover:text-hover-text hover:border-hover-bg hover:-translate-y-1 transition-all duration-300 shadow-xl"
+                      title={social.title}
+                      aria-label={social.title}
+                    >
+                      {social.icon}
+                    </Link>
+                  ) : (
+                    <a
+                      key={i}
+                      href={social.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="w-12 h-12 rounded-2xl bg-white/10 border border-theme flex items-center justify-center text-white hover:bg-hover-bg hover:text-hover-text hover:border-hover-bg hover:-translate-y-1 transition-all duration-300 shadow-xl"
+                      title={social.title}
+                      aria-label={social.title}
+                    >
+                      {social.icon}
+                    </a>
+                  )
+                )}
               </div>
               <p className="text-white text-sm font-poppins italic max-w-[280px] border-r-2 border-adaptiv-orange pr-4 py-1 transition-all duration-500">
                 "

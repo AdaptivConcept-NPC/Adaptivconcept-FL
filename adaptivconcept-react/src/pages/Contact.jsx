@@ -1,4 +1,5 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
+import { useSearchParams } from "react-router-dom";
 import { motion } from "framer-motion";
 import { 
   Mail, 
@@ -14,6 +15,7 @@ import FLFontCarousel from "../components/FLFontCarousel";
 
 const Contact = () => {
   const { themeColor, activeFontFamily, activeFontScale } = useTheme();
+  const [searchParams] = useSearchParams();
   
   const isHighContrast =
     themeColor.washType === "coal" || themeColor.washType === "light";
@@ -23,9 +25,16 @@ const Contact = () => {
   const [formState, setFormState] = useState({
     name: "",
     email: "",
-    subject: "",
+    subject: searchParams.get("subject") || "",
     message: "",
   });
+
+  useEffect(() => {
+    const subjectParam = searchParams.get("subject");
+    if (subjectParam) {
+      setFormState((prev) => ({ ...prev, subject: subjectParam }));
+    }
+  }, [searchParams]);
   const [status, setStatus] = useState("idle"); // idle, submitting, success, error
 
   const handleInputChange = (e) => {
@@ -91,9 +100,9 @@ const Contact = () => {
                 Collaboration
               </span>
             </h1>
-            <p className="text-lg md:text-xl text-low font-poppins max-w-2xl mx-auto leading-relaxed">
+            <p className="text-base md:text-lg text-high font-poppins max-w-2xl mx-auto leading-relaxed glass-theme px-6 py-4 rounded-2xl">
               Have a complex technical challenge or a visionary project? 
-              Let's architect the future together.
+              Let&apos;s architect the future together.
             </p>
           </motion.div>
         </div>
@@ -116,8 +125,8 @@ const Contact = () => {
                   {
                     icon: <Mail className="text-adaptiv-orange" size={24} />,
                     label: "Professional Email",
-                    value: "contact@adaptivconcept.co.za",
-                    href: "mailto:contact@adaptivconcept.co.za"
+                    value: "thabang.mposula@outlook.com",
+                    href: "mailto:thabang.mposula@outlook.com"
                   },
                   {
                     icon: <i className="bi bi-linkedin text-adaptiv-orange text-2xl"></i>,
@@ -198,68 +207,74 @@ const Contact = () => {
                 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                   <div className="space-y-2">
-                    <label className="text-[10px] font-black text-high uppercase tracking-[0.2em] ml-2">
+                    <label htmlFor="contact-name" className="text-[10px] font-black text-high uppercase tracking-[0.2em] ml-2">
                       Your Identity
                     </label>
                     <div className="relative">
                       <input
+                        id="contact-name"
                         type="text"
                         name="name"
+                        autoComplete="name"
                         value={formState.name}
                         onChange={handleInputChange}
                         required
                         placeholder="Full Name / Company"
-                        className="w-full bg-white/5 border border-theme rounded-2xl px-6 py-4 text-high placeholder:text-high/20 focus:border-adaptiv-orange/50 transition-all outline-none font-poppins"
+                        className="w-full bg-white/5 border border-theme rounded-2xl px-6 py-4 text-high placeholder:text-low/60 focus:border-adaptiv-orange/50 transition-all outline-none font-poppins"
                         style={{ backgroundColor: "var(--input-bg)" }}
                       />
                     </div>
                   </div>
                   
                   <div className="space-y-2">
-                    <label className="text-[10px] font-black text-high uppercase tracking-[0.2em] ml-2">
+                    <label htmlFor="contact-email" className="text-[10px] font-black text-high uppercase tracking-[0.2em] ml-2">
                       Return Link (Email)
                     </label>
                     <input
+                      id="contact-email"
                       type="email"
                       name="email"
+                      autoComplete="email"
                       value={formState.email}
                       onChange={handleInputChange}
                       required
                       placeholder="email@example.com"
-                      className="w-full bg-white/5 border border-theme rounded-2xl px-6 py-4 text-high placeholder:text-high/20 focus:border-adaptiv-orange/50 transition-all outline-none font-poppins"
+                      className="w-full bg-white/5 border border-theme rounded-2xl px-6 py-4 text-high placeholder:text-low/60 focus:border-adaptiv-orange/50 transition-all outline-none font-poppins"
                       style={{ backgroundColor: "var(--input-bg)" }}
                     />
                   </div>
                 </div>
 
                 <div className="space-y-2">
-                  <label className="text-[10px] font-black text-high uppercase tracking-[0.2em] ml-2">
+                  <label htmlFor="contact-subject" className="text-[10px] font-black text-high uppercase tracking-[0.2em] ml-2">
                     Mission Objective (Subject)
                   </label>
                   <input
+                    id="contact-subject"
                     type="text"
                     name="subject"
                     value={formState.subject}
                     onChange={handleInputChange}
                     required
                     placeholder="Briefly describe the project or inquiry"
-                    className="w-full bg-white/5 border border-theme rounded-2xl px-6 py-4 text-high placeholder:text-high/20 focus:border-adaptiv-orange/50 transition-all outline-none font-poppins"
+                    className="w-full bg-white/5 border border-theme rounded-2xl px-6 py-4 text-high placeholder:text-low/60 focus:border-adaptiv-orange/50 transition-all outline-none font-poppins"
                     style={{ backgroundColor: "var(--input-bg)" }}
                   />
                 </div>
 
                 <div className="space-y-2">
-                  <label className="text-[10px] font-black text-high uppercase tracking-[0.2em] ml-2">
+                  <label htmlFor="contact-message" className="text-[10px] font-black text-high uppercase tracking-[0.2em] ml-2">
                     Briefing Details (Message)
                   </label>
                   <textarea
+                    id="contact-message"
                     name="message"
                     value={formState.message}
                     onChange={handleInputChange}
                     required
                     rows="6"
                     placeholder="Describe the architectural challenge, goals, and any relevant constraints..."
-                    className="w-full bg-white/5 border border-theme rounded-2xl px-6 py-4 text-high placeholder:text-high/20 focus:border-adaptiv-orange/50 transition-all outline-none font-poppins resize-none"
+                    className="w-full bg-white/5 border border-theme rounded-2xl px-6 py-4 text-high placeholder:text-low/60 focus:border-adaptiv-orange/50 transition-all outline-none font-poppins resize-none"
                     style={{ backgroundColor: "var(--input-bg)" }}
                   ></textarea>
                 </div>

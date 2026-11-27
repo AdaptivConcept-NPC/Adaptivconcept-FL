@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { useParams, Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import { ChevronLeft, Rocket, Terminal, Cpu, CheckCircle2, AlertCircle, ExternalLink, FileText } from "lucide-react";
+import { ChevronLeft, Rocket, Terminal, Cpu, CheckCircle2, AlertCircle, ExternalLink, FileText, HandCoins } from "lucide-react";
 import { useTheme } from "../context/ThemeContext";
 import routeMap from "../data/route_map.json";
 import labReadmes from "../data/lab_readmes.json";
@@ -55,6 +55,30 @@ const labsData = {
     portalUrl: routeMap.frontend_url,
     accentColor: "#f97316", // adaptiv-orange
     icon: Cpu
+  },
+  "prismfintech": {
+    title: "PrismFinTech ERP Lab",
+    subtitle: "Financial Operations, General Ledger & PoS",
+    description: "Fully fledged ERP Financial System offering double-entry General Ledger, Point-of-Sale (PoS), Executive Account Management, and typed FastAPI endpoints.",
+    prerequisites: [
+      { item: "React / TypeScript", status: "Modern Browser" },
+      { item: "FastAPI Backend", status: "REST / OpenAPI" },
+      { item: "PostgreSQL / Ledger", status: "Relational Core" }
+    ],
+    features: [
+      "Double-entry general ledger & journal posting",
+      "Integrated Point-of-Sale (PoS) checkout",
+      "Executive cashflow & account telemetry",
+      "Modular FinOps REST API architecture"
+    ],
+    gettingStarted: [
+      "Review the <b>README.md</b> architecture breakdown below.",
+      "Explore the public source repository on GitHub (`iarxii/Prism-Ledger-FinTech`).",
+      "Use the <b>Contact</b> page to request a live sandbox walkthrough."
+    ],
+    githubUrl: "https://github.com/iarxii/Prism-Ledger-FinTech",
+    accentColor: "#22c55e",
+    icon: HandCoins
   }
 };
 
@@ -82,7 +106,7 @@ const LabDetail = () => {
       style={{ marginTop: "120px" }}
     >
       <div className="w-full max-w-4xl">
-        <Link to="/projects" className="flex items-center gap-2 text-low hover:text-high transition-colors mb-12 group">
+        <Link to="/projects" className="inline-flex items-center gap-2 text-mid hover:text-high transition-colors mb-12 group glass-theme px-4 py-2 rounded-full">
           <ChevronLeft size={20} className="group-hover:-translate-x-1 transition-transform" />
           <span>Back to Board</span>
         </Link>
@@ -156,19 +180,18 @@ const LabDetail = () => {
                 </a>
               )}
 
-              {/* also add a disabled button that will be used in the future for Github Codespaces, Use "Coming Soon" as the text */}
-              <button 
-                disabled
-                className="inline-flex items-center gap-4 px-6 py-4 rounded-[28px] bg-white/5 border border-white/10 text-white font-bold cursor-not-allowed transition-all"
-              >
-                <div className="bg-white/20 p-2 rounded-2xl shadow-sm flex items-center justify-center grayscale">
-                  <img src="/media/brand-icons/githubcodespaces-original.svg" alt="Codespaces Icon" className="w-8 h-8 object-contain opacity-40" />
-                </div>
-                <div className="flex flex-col items-start leading-none gap-1">
-                  <span className="text-lg opacity-40">Github Codespaces</span>
-                  <span className="text-[10px] uppercase tracking-tighter font-black opacity-30">Coming Soon</span>
-                </div>
-              </button>
+              {lab.githubUrl && (
+                <a
+                  href={lab.githubUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-4 px-6 py-4 rounded-[28px] text-white font-bold text-lg hover:scale-105 active:scale-95 transition-all shadow-xl group"
+                  style={{ backgroundColor: lab.accentColor, boxShadow: `0 20px 25px -5px ${lab.accentColor}4D` }}
+                >
+                  <i className="bi bi-github text-2xl"></i>
+                  <span>View Repository</span>
+                </a>
+              )}
             </div>
           </div>
         </div>

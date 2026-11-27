@@ -79,21 +79,6 @@ const games = [
     color: "#fd3b12",
     route: "/arcade/patternforge",
   },
-  // === FOR ARTISTS ===
-  {
-    id: "pixelcanvas",
-    title: "Pixel Canvas",
-    subtitle: "Retro Art Studio",
-    description:
-      "Create pixel art masterpieces on a grid canvas with a retro-inspired palette. Export and share your creations.",
-    icon: Boxes,
-    category: "Artists",
-    categoryIcon: Wand2,
-    tags: ["Pixel Art", "Creative", "Retro"],
-    status: "coming-soon",
-    color: "#ff3366",
-    route: null,
-  },
   // === FOR PROBLEM-SOLVERS ===
   {
     id: "nodeflow",

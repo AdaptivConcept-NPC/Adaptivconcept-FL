@@ -1,17 +1,143 @@
 {
-  "lastUpdated": "2026-04-15T18:00:00.000Z",
+  "lastUpdated": "2026-11-27T11:31:13.548Z",
   "overview": {
-    "total": 0,
-    "source": 0,
-    "forks": 0
+    "total": 121,
+    "source": 41,
+    "forks": 80
   },
   "skills": {
-    "react": { "name": "React (Front-end)", "color": "#61DAFB", "repoCount": 0, "forkCount": 0, "repos": [] },
-    "php": { "name": "Vanilla PHP", "color": "#777BB4", "repoCount": 0, "forkCount": 0, "repos": [] },
-    "python": { "name": "Python Automation", "color": "#3776AB", "repoCount": 0, "forkCount": 0, "repos": [] },
-    "power-bi": { "name": "Power BI Analytics", "color": "#F2C811", "repoCount": 0, "forkCount": 0, "repos": [] },
-    "sql": { "name": "MySQL / SQL Server", "color": "#4479A1", "repoCount": 0, "forkCount": 0, "repos": [] },
-    "laravel": { "name": "Laravel Framework", "color": "#FF2D20", "repoCount": 0, "forkCount": 0, "repos": [] },
-    "azure": { "name": "Microsoft Azure", "color": "#0078D4", "repoCount": 0, "forkCount": 0, "repos": [] }
+    "react": {
+      "name": "React (Front-end)",
+      "color": "#61DAFB",
+      "repoCount": 26,
+      "forkCount": 13,
+      "repos": [
+        "BufferZoneOnline",
+        "30-Days-Of-React",
+        "AIDock",
+        "CanvasMind_Integrate_AICodex",
+        "graphify",
+        "inshellisense",
+        "live-radio",
+        "MediMixDash_Saga",
+        "onefit-3d-studio",
+        "onlook",
+        "pi_cli_aicodex",
+        "Portfolio_Website",
+        "Prism-Ledger-FinTech",
+        "react-amazon-clone",
+        "ruflo",
+        "SpiritLlama",
+        "Surgical_Procedure_Listings_App",
+        "tailwind-cheatsheet",
+        "The_Glitch_In_the_Goblet_ARPG",
+        "WaveShooter",
+        "youth-lantern-job-search-cfork",
+        "Onefit.app",
+        "Youth-Lantern",
+        "Adaptivconcept-FL",
+        "ANC_Conf_Nominations",
+        "Spirit_Bird_AICodex_Legacy_OSS_Archive_2026"
+      ]
+    },
+    "php": {
+      "name": "Vanilla PHP",
+      "color": "#777BB4",
+      "repoCount": 12,
+      "forkCount": 7,
+      "repos": [
+        "AdaptEngineV1",
+        "akaunting",
+        "BookStack",
+        "DB-To-HTML-Form-Generator",
+        "Happy_Events_ERS",
+        "HNS-Housing-VMS-Web-App",
+        "homewire",
+        "hwire.app",
+        "laravel-crm",
+        "LaravelLearning",
+        "PHP-samples",
+        "Onefit.app"
+      ]
+    },
+    "python": {
+      "name": "Python Automation",
+      "color": "#3776AB",
+      "repoCount": 12,
+      "forkCount": 3,
+      "repos": [
+        "DjangoLearning",
+        "DPOS-Data-Cleanup-by-Python",
+        "Frameworks_Training",
+        "graphify",
+        "PySwissShef",
+        "Python-Excel-SQL-Migration-Script",
+        "python-sense-hat",
+        "Sentiment-Analysis-Python",
+        "sql_db_schema_analyser",
+        "turbovec",
+        "Spirit_Bird_AICodex_Legacy_OSS_Archive_2026",
+        "OllamaOpt-Legacy-OSS-2026"
+      ]
+    },
+    "power-bi": {
+      "name": "Power BI Analytics",
+      "color": "#F2C811",
+      "repoCount": 7,
+      "forkCount": 6,
+      "repos": [
+        "commcare-android",
+        "commcare-hq",
+        "opendroid",
+        "rea",
+        "shodh-memory",
+        "turbovec",
+        "Spirit_Bird_AICodex_Legacy_OSS_Archive_2026"
+      ]
+    },
+    "sql": {
+      "name": "MySQL / SQL Server",
+      "color": "#4479A1",
+      "repoCount": 9,
+      "forkCount": 4,
+      "repos": [
+        "Azure-Build-Modern-AI-Apps",
+        "DB-To-HTML-Form-Generator",
+        "Docker-MSSQL-Server",
+        "LargeTextFile_Processing_Pipeline",
+        "Learn-SQL",
+        "pgloader",
+        "Python-Excel-SQL-Migration-Script",
+        "SqlBackupTools",
+        "sql_db_schema_analyser"
+      ]
+    },
+    "laravel": {
+      "name": "Laravel Framework",
+      "color": "#FF2D20",
+      "repoCount": 4,
+      "forkCount": 2,
+      "repos": [
+        "BookStack",
+        "laravel-crm",
+        "LaravelLearning",
+        "Surgical_Procedure_Listings_App"
+      ]
+    },
+    "azure": {
+      "name": "Microsoft Azure",
+      "color": "#0078D4",
+      "repoCount": 7,
+      "forkCount": 5,
+      "repos": [
+        "awesome-compose",
+        "Azure-Build-Modern-AI-Apps",
+        "Azure_Learning",
+        "commcare-cloud",
+        "Docker-MSSQL-Server",
+        "generative-ai",
+        "Microsoft-Integration-and-Azure-Stencils-Pack-for-Visio"
+      ]
+    }
   }
 }

@@ -172,13 +172,13 @@ const OpenResume = () => {
               Mposula
             </span>
           </h1>
-          <p className="text-xl md:text-3xl text-low font-comfortaa">
+          <p className="text-xl md:text-3xl text-mid font-comfortaa">
             Senior ICT Systems Developer & Digital Architect
           </p>
-          <div className="flex flex-wrap justify-center gap-4 text-low pt-4">
+          <div className="flex flex-wrap justify-center gap-6 text-mid pt-4">
             <a
               href="mailto:thabang.mposula@outlook.com"
-              className="flex items-center gap-2 hover:text-high transition-colors"
+              className="flex items-center gap-2 hover:text-high transition-colors underline decoration-white/20 underline-offset-4"
             >
               <Mail size={18} /> thabang.mposula@outlook.com
             </a>
@@ -186,7 +186,7 @@ const OpenResume = () => {
               href="https://github.com/iarxii"
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-2 hover:text-high transition-colors"
+              className="flex items-center gap-2 hover:text-high transition-colors underline decoration-white/20 underline-offset-4"
             >
               <i className="bi bi-github text-lg"></i> github.com/iarxii
             </a>
@@ -194,7 +194,7 @@ const OpenResume = () => {
               href="https://www.linkedin.com/in/thabang-mposula-iarxii/"
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-2 hover:text-high transition-colors"
+              className="flex items-center gap-2 hover:text-high transition-colors underline decoration-white/20 underline-offset-4"
             >
               <i className="bi bi-linkedin text-lg"></i> LinkedIn Profile
             </a>
@@ -329,6 +329,7 @@ const OpenResume = () => {
                     repoCount: 0,
                     forkCount: 0,
                   };
+                  if (stat.repoCount === 0) return null;
                   const sourceCount = stat.repoCount - stat.forkCount;
                   const total = githubStats.overview.total || 1;
                   const percentage = (stat.repoCount / total) * 100;
@@ -337,10 +338,10 @@ const OpenResume = () => {
                     <div key={skill.name} className="space-y-2">
                       <div className="flex justify-between items-end text-sm">
                         <div className="flex flex-col">
-                          <span className="text-mid font-bold">
+                          <span className="text-high font-bold">
                             {skill.name}
                           </span>
-                          <span className="text-[10px] text-low opacity-60 uppercase">
+                          <span className="text-[11px] text-low uppercase">
                             {sourceCount} Source • {stat.forkCount} Forks
                           </span>
                         </div>
@@ -351,7 +352,7 @@ const OpenResume = () => {
                           {stat.repoCount}
                         </span>
                       </div>
-                      <div className="h-1.5 bg-white/5 rounded-full overflow-hidden">
+                      <div className="h-1.5 bg-white/10 rounded-full overflow-hidden">
                         <motion.div
                           initial={{ width: 0 }}
                           whileInView={{ width: `${Math.max(percentage, 5)}%` }}
@@ -382,14 +383,14 @@ const OpenResume = () => {
                 ].map((award, i) => (
                   <div
                     key={i}
-                    className="p-4 rounded-xl bg-blend-soft-light border border-theme flex items-center gap-4 group hover:bg-white/[0.08] transition-all"
+                    className="p-4 rounded-xl bg-white/[0.04] border border-theme flex items-center gap-4 group hover:bg-white/[0.08] transition-all"
                   >
                     <Award
                       size={20}
                       className="flex-shrink-0"
                       style={{ color: themeColor.value }}
                     />
-                    <span className="text-sm text-low leading-tight group-hover:text-high transition-colors">
+                    <span className="text-sm text-mid leading-tight group-hover:text-high transition-colors">
                       {award}
                     </span>
                   </div>
@@ -411,10 +412,10 @@ const OpenResume = () => {
                 ].map((edu, i) => (
                   <div
                     key={i}
-                    className="pl-4 border-l-2 border-theme opacity-30 py-1"
+                    className="pl-4 border-l-2 border-theme py-1"
                   >
                     <p className="text-sm font-bold text-high">{edu.name}</p>
-                    <p className="text-[10px] font-bold uppercase tracking-wider text-low">
+                    <p className="text-[11px] font-bold uppercase tracking-wider text-low">
                       {edu.year}
                     </p>
                   </div>
