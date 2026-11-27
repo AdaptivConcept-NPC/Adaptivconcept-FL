@@ -1,5 +1,4 @@
 import React, { useState, useRef, useEffect, useCallback } from "react";
-import { motion } from "framer-motion";
 import { Send, Bot, CheckCircle2, AlertCircle, Loader2 } from "lucide-react";
 import ChatMessage from "./ChatMessage";
 import routeMap from "../../data/route_map.json";
@@ -30,7 +29,8 @@ const getOrCreateSessionId = () => {
 };
 
 const getBackendCandidates = () => {
-  const configured = import.meta.env.VITE_AICODEX_BACKEND_URL;
+  const configured =
+    import.meta.env.VITE_AICODEX_BACKEND_URL || import.meta.env.VITE_AICODEX_API_URL;
   if (configured) return [configured.replace(/\/+$/, "")];
   const isLocal =
     typeof window !== "undefined" &&
@@ -113,7 +113,7 @@ const AgentChatSection = ({ accentColor, onMessage }) => {
       try {
         const res = await fetch(
           `${base}/api/chat/portfolio-assistant/status?session_id=${encodeURIComponent(sessionId)}`,
-          { signal: AbortSignal.timeout(4000) }
+          { signal: AbortSignal.timeout(15000) }
         );
         if (!res.ok) continue;
         const data = await res.json();
