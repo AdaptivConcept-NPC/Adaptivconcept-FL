@@ -36,7 +36,12 @@
 }
 
 .main-hero {
-  background: rgba(0, 0, 0, 0.55);
+  background: linear-gradient(
+    95deg,
+    rgba(0, 0, 0, 0.76) 0%,
+    rgba(0, 0, 0, 0.56) 55%,
+    rgba(0, 0, 0, 0.34) 100%
+  );
 }
 
 /* .main-hero::after {
@@ -113,7 +118,11 @@
   background-color: var(--glass-bg-hover);
   backdrop-filter: blur(var(--glass-blur-hover));
   -webkit-backdrop-filter: blur(var(--glass-blur-hover));
-  border-color: var(--glass-border-hover, rgba(var(--theme-color-rgb), 0.3));
+  border-color: var(--glass-border-hover, rgba(var(--theme-color-rgb), 0.35));
+}
+
+.accessibility-instant-readability .main-hero {
+  background: rgba(0, 0, 0, 0.8);
 }
 
 /* Glass Card - specialized for interactive project/blog cards */

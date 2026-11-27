@@ -33,7 +33,6 @@ const fonts = [
   { id: 15, fontname: "PixelFJ8pt1", scale: 1.2 }, // good
   { id: 16, fontname: "SeniorService", scale: 0.8 }, // good
   { id: 17, fontname: "Catgirl", scale: 1.2 }, // good
-  { id: 18, fontname: "WhimzeeArt", scale: 0.9 }, // flag: showing as a serif font! lets leave it in though
 ];
 
 const overkillFonts = [
@@ -171,20 +170,12 @@ export const ThemeProvider = ({ children }) => {
   useEffect(() => {
     localStorage.setItem("adaptiv_overkill_enabled", isOverkillEnabled);
 
-    // Dynamic loading of overkill fonts CSS
+    // Dynamic loading of overkill fonts CSS via Vite module import
     if (isOverkillEnabled) {
-      const linkId = "overkill-fonts-css";
-      if (!document.getElementById(linkId)) {
-        const link = document.createElement("link");
-        link.id = linkId;
-        link.rel = "stylesheet";
-        link.href = "/src/styles/overkill-fonts.css";
-        document.head.appendChild(link);
-      }
+      import("../styles/overkill-fonts.css").catch((err) => {
+        console.warn("Could not load experimental fonts:", err);
+      });
     } else {
-      const link = document.getElementById("overkill-fonts-css");
-      if (link) link.remove();
-
       // Safety: Reset index if it exceeds the bounds of the standard fonts list
       if (currentFontIndex >= fonts.length) {
         setCurrentFontIndex(0);
@@ -294,17 +285,17 @@ export const ThemeProvider = ({ children }) => {
     if (themeColor.washType === "light") {
       // Polished Silver / Light mode
       root.style.setProperty("--bg", "#f5f5f7");
-      root.style.setProperty("--text", "#1d1d1f");
+      root.style.setProperty("--text", "#111827");
       root.style.setProperty("--text-h", "#000000");
-      root.style.setProperty("--text-dim", "#86868b");
+      root.style.setProperty("--text-dim", "#374151");
       root.style.setProperty("--heading-color", "#111111");
       root.style.setProperty(
         "--heading-shadow",
         "2px 2px 0px rgba(0, 0, 0, 0.15)",
       );
       root.style.setProperty("--heading-stroke", "0px transparent");
-      root.style.setProperty("--glass-bg", "rgba(255, 255, 255, 0.6)");
-      root.style.setProperty("--glass-bg-hover", "rgba(240, 240, 240, 0.9)");
+      root.style.setProperty("--glass-bg", "rgba(255, 255, 255, 0.84)");
+      root.style.setProperty("--glass-bg-hover", "rgba(255, 255, 255, 0.94)");
       root.style.setProperty("--glass-blur", "24px");
       root.style.setProperty("--glass-blur-hover", "40px");
       root.style.setProperty("--glass-border", "#000000");
@@ -314,23 +305,23 @@ export const ThemeProvider = ({ children }) => {
       root.style.setProperty("--glass-glow", "0 0 12px rgba(0, 0, 0, 0.08)");
       root.style.setProperty("--btn-hover-bg", "#000000");
       root.style.setProperty("--btn-hover-text", "#ffffff");
-      root.style.setProperty("--input-bg", "rgba(0, 0, 0, 0.03)");
+      root.style.setProperty("--input-bg", "rgba(255, 255, 255, 0.72)");
     } else if (themeColor.washType === "coal") {
       // Coal / Deep Dark mode
       root.style.setProperty("--bg", "#050505");
-      root.style.setProperty("--text", "#a1a1a6");
+      root.style.setProperty("--text", "#e2e8f0");
       root.style.setProperty("--text-h", "#ffffff");
-      root.style.setProperty("--text-dim", "#6b6375");
+      root.style.setProperty("--text-dim", "#b8b4c4");
       root.style.setProperty("--heading-color", "#ffffff");
       root.style.setProperty(
         "--heading-shadow",
         "2px 2px 0px rgba(0, 0, 0, 1)",
       );
       root.style.setProperty("--heading-stroke", "1px rgba(0,0,0,1)");
-      root.style.setProperty("--glass-bg", "rgba(18, 18, 18, 0.7)");
-      root.style.setProperty("--glass-bg-hover", "rgba(0, 0, 0, 0.95)");
-      root.style.setProperty("--glass-blur", "40px");
-      root.style.setProperty("--glass-blur-hover", "80px");
+      root.style.setProperty("--glass-bg", "rgba(12, 12, 14, 0.86)");
+      root.style.setProperty("--glass-bg-hover", "rgba(5, 5, 8, 0.95)");
+      root.style.setProperty("--glass-blur", "32px");
+      root.style.setProperty("--glass-blur-hover", "56px");
       root.style.setProperty("--glass-border", "#ffffff");
       root.style.setProperty("--glass-border-hover", "#ffffff");
       root.style.setProperty("--glass-border-width", "2px");
@@ -344,61 +335,61 @@ export const ThemeProvider = ({ children }) => {
       );
       root.style.setProperty("--btn-hover-bg", "#ffffff");
       root.style.setProperty("--btn-hover-text", "#000000");
-      root.style.setProperty("--input-bg", "rgba(255, 255, 255, 0.03)");
+      root.style.setProperty("--input-bg", "rgba(0, 0, 0, 0.4)");
     } else if (themeColor.washType === "none") {
       // Default Adaptiv Orange / Dark
       root.style.setProperty("--bg", "#0a0a0a");
       root.style.setProperty("--text", "#f8f9fa");
       root.style.setProperty("--text-h", "#ffffff");
-      root.style.setProperty("--text-dim", "#9ca3af");
+      root.style.setProperty("--text-dim", "#cbd5e1");
       root.style.setProperty("--heading-color", "var(--theme-color)");
       root.style.setProperty(
         "--heading-shadow",
-        "2px 2px 0px rgba(0, 0, 0, 0.8)",
+        "2px 2px 0px rgba(0, 0, 0, 0.85)",
       );
       root.style.setProperty("--heading-stroke", "0.5px black");
-      root.style.setProperty("--glass-bg", "rgba(15, 15, 16, 0.4)");
-      root.style.setProperty("--glass-bg-hover", "rgba(0, 0, 0, 0.8)");
-      root.style.setProperty("--glass-blur", "64px");
-      root.style.setProperty("--glass-blur-hover", "80px");
-      root.style.setProperty("--glass-border", "rgba(255, 255, 255, 0.2)");
-      root.style.setProperty("--glass-border-hover", `rgba(${rgb}, 0.3)`);
+      root.style.setProperty("--glass-bg", "rgba(12, 12, 16, 0.78)");
+      root.style.setProperty("--glass-bg-hover", "rgba(8, 8, 12, 0.9)");
+      root.style.setProperty("--glass-blur", "32px");
+      root.style.setProperty("--glass-blur-hover", "52px");
+      root.style.setProperty("--glass-border", "rgba(255, 255, 255, 0.18)");
+      root.style.setProperty("--glass-border-hover", `rgba(${rgb}, 0.4)`);
       root.style.setProperty("--glass-border-width", "1px");
       root.style.setProperty(
         "--glass-shadow",
-        "0 8px 32px 0 rgba(0, 0, 0, 0.37)",
+        "0 8px 32px 0 rgba(0, 0, 0, 0.45)",
       );
       root.style.setProperty("--glass-glow", "none");
       root.style.setProperty("--btn-hover-bg", "var(--theme-color)");
       root.style.setProperty("--btn-hover-text", "#ffffff");
-      root.style.setProperty("--input-bg", "rgba(255, 255, 255, 0.05)");
+      root.style.setProperty("--input-bg", "rgba(0, 0, 0, 0.35)");
     } else {
       // Colored Wash Themes (Blue, Green, Purple)
       root.style.setProperty("--bg", "#0a0a0a");
       root.style.setProperty("--text", "#f8f9fa");
       root.style.setProperty("--text-h", "#ffffff");
-      root.style.setProperty("--text-dim", "rgba(255, 255, 255, 0.6)");
+      root.style.setProperty("--text-dim", "#cbd5e1");
       root.style.setProperty("--heading-color", "var(--theme-color)");
       root.style.setProperty(
         "--heading-shadow",
-        "2px 2px 0px rgba(0, 0, 0, 0.8)",
+        "2px 2px 0px rgba(0, 0, 0, 0.85)",
       );
       root.style.setProperty("--heading-stroke", "0.5px black");
-      root.style.setProperty("--glass-bg", "rgba(255, 255, 255, 0.05)");
-      root.style.setProperty("--glass-bg-hover", "rgba(0, 0, 0, 0.6)");
-      root.style.setProperty("--glass-blur", "40px");
-      root.style.setProperty("--glass-blur-hover", "60px");
-      root.style.setProperty("--glass-border", `rgba(${rgb}, 0.3)`);
-      root.style.setProperty("--glass-border-hover", `rgba(${rgb}, 0.3)`);
+      root.style.setProperty("--glass-bg", "rgba(12, 14, 20, 0.78)");
+      root.style.setProperty("--glass-bg-hover", "rgba(8, 10, 16, 0.9)");
+      root.style.setProperty("--glass-blur", "32px");
+      root.style.setProperty("--glass-blur-hover", "52px");
+      root.style.setProperty("--glass-border", `rgba(${rgb}, 0.35)`);
+      root.style.setProperty("--glass-border-hover", `rgba(${rgb}, 0.5)`);
       root.style.setProperty("--glass-border-width", "1px");
       root.style.setProperty(
         "--glass-shadow",
-        "0 8px 32px 0 rgba(0, 0, 0, 0.37)",
+        "0 8px 32px 0 rgba(0, 0, 0, 0.45)",
       );
       root.style.setProperty("--glass-glow", "none");
       root.style.setProperty("--btn-hover-bg", "var(--theme-color)");
       root.style.setProperty("--btn-hover-text", "var(--on-theme-text, #ffffff)");
-      root.style.setProperty("--input-bg", "rgba(255, 255, 255, 0.05)");
+      root.style.setProperty("--input-bg", "rgba(0, 0, 0, 0.35)");
     }
   }, [themeColor]);
 

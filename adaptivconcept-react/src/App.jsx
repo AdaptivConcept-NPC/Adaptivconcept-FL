@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import React, { useState, useEffect } from 'react';
+import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
 import { AnimatePresence } from 'framer-motion';
 import './App.css';
 
@@ -50,6 +50,39 @@ import PatternForge from './pages/games/PatternForge';
 import NodeFlow from './pages/games/NodeFlow';
 
 
+const RouteTitleUpdater = () => {
+  const { pathname } = useLocation();
+
+  useEffect(() => {
+    const titleMap = {
+      "/": "AdaptivConcept FL | Systems Developer & AI Engineer",
+      "/projects": "Project Board | AdaptivConcept FL",
+      "/blog": "Blog & Insights | AdaptivConcept FL",
+      "/tech-wall": "Tech Stack | AdaptivConcept FL",
+      "/resume": "Résumé | Thabang Mposula",
+      "/contact": "Contact & Hire Me | AdaptivConcept FL",
+      "/arcade": "Dev Arcade | AdaptivConcept FL",
+      "/admin": "Admin Console | AdaptivConcept FL",
+    };
+
+    if (titleMap[pathname]) {
+      document.title = titleMap[pathname];
+    } else if (pathname.startsWith("/projects/")) {
+      document.title = "Project Deep Dive | AdaptivConcept FL";
+    } else if (pathname.startsWith("/blog/")) {
+      document.title = "Article | AdaptivConcept FL";
+    } else if (pathname.startsWith("/labs/")) {
+      document.title = "Dev Lab | AdaptivConcept FL";
+    } else if (pathname.startsWith("/arcade/")) {
+      document.title = "Arcade Game | AdaptivConcept FL";
+    } else {
+      document.title = "AdaptivConcept FL | Systems Developer & AI Engineer";
+    }
+  }, [pathname]);
+
+  return null;
+};
+
 function App() {
   const useVideoBackground = false; // Toggle this to switch between video and static wallpaper
   const [isSettingsOpen, setIsSettingsOpen] = useState(false);
@@ -60,8 +93,9 @@ function App() {
       <ThemeProvider>
         <InvoiceAuthProvider>
         <Router>
+          <RouteTitleUpdater />
           <ScrollToTop />
-          <div className="App noselect h-screen overflow-y-scroll">
+          <div className="App noselect relative h-screen overflow-y-scroll">
           {/* Assets & Dependencies */}
           <link rel="preconnect" href="https://fonts.googleapis.com" />
           <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="true" />
@@ -83,7 +117,7 @@ function App() {
           
           <Navbar onOpenSettings={openSettings} />
 
-          <main className="content-wrapper">
+          <main className="content-wrapper relative">
             <AnimatePresence mode="wait">
               <Routes>
                 <Route path="/" element={<Home />} />

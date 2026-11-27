@@ -10,6 +10,7 @@ export function Glitch({ children, className, style, ...options }) {
   const instanceRef = useRef(null);
   const [initialOptions] = useState(options);
   const [failed, setFailed] = useState(false);
+  const [canvasReady, setCanvasReady] = useState(false);
 
   const supported = useSyncExternalStore(
     emptySubscribe,
@@ -25,7 +26,10 @@ export function Glitch({ children, className, style, ...options }) {
     if (!source || !content || !output) return;
     instanceRef.current = createGlitch(
       { source, content, output },
-      initialOptions,
+      {
+        ...initialOptions,
+        onContentReady: (ready) => setCanvasReady(ready),
+      },
     );
     if (native && !instanceRef.current) {
       const id = setTimeout(() => setFailed(true), 0);
@@ -45,6 +49,8 @@ export function Glitch({ children, className, style, ...options }) {
     instanceRef.current?.setOptions(options);
   });
 
+  const showCanvas = native && canvasReady;
+
   return (
     <div className={className} style={{ position: "relative", ...style }}>
       <canvas
@@ -53,7 +59,7 @@ export function Glitch({ children, className, style, ...options }) {
         suppressHydrationWarning
         style={
           native
-            ? { position: "absolute", inset: 0, width: "100%", height: "100%" }
+            ? { position: "absolute", inset: 0, width: "100%", height: "100%", pointerEvents: "none" }
             : { display: "none" }
         }
       >
@@ -64,26 +70,26 @@ export function Glitch({ children, className, style, ...options }) {
               position: "relative",
               width: "100%",
               height: "100%",
-              overflow: "hidden",
+              overflow: "visible",
             }}
           >
             {children}
           </div>
         ) : null}
       </canvas>
-      {!native ? (
-        <div
-          ref={contentRef}
-          style={{
-            position: "relative",
-            width: "100%",
-            height: "100%",
-            overflow: "hidden",
-          }}
-        >
-          {children}
-        </div>
-      ) : null}
+      {/* Keep DOM text visible whenever WebGL canvas capture has not produced pixels */}
+      <div
+        ref={!native ? contentRef : undefined}
+        style={{
+          position: "relative",
+          width: "100%",
+          height: "100%",
+          opacity: showCanvas ? 0 : 1,
+          transition: "opacity 0.2s ease",
+        }}
+      >
+        {children}
+      </div>
       <canvas
         ref={outputRef}
         aria-hidden
@@ -93,6 +99,7 @@ export function Glitch({ children, className, style, ...options }) {
           width: "100%",
           height: "100%",
           pointerEvents: "none",
+          display: showCanvas ? "block" : "none",
         }}
       />
     </div>

@@ -139,6 +139,7 @@ export function createGlitch(elements, options = {}) {
   );
 
   let contentDirty = false;
+  let hasNonEmptyContent = false;
   let wake = () => {};
 
   if (htmlInCanvas) {
@@ -146,6 +147,22 @@ export function createGlitch(elements, options = {}) {
       try {
         sourceCtx.reset();
         sourceCtx.drawElementImage(content, 0, 0);
+        const w = Math.min(source.width, 256);
+        const h = Math.min(source.height, 256);
+        if (w > 0 && h > 0) {
+          const pixels = sourceCtx.getImageData(0, 0, w, h).data;
+          let nonZero = false;
+          for (let i = 3; i < pixels.length; i += 16) {
+            if (pixels[i] !== 0) {
+              nonZero = true;
+              break;
+            }
+          }
+          if (nonZero && !hasNonEmptyContent) {
+            hasNonEmptyContent = true;
+            options.onContentReady?.(true);
+          }
+        }
         contentDirty = true;
         wake();
       } catch {

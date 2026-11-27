@@ -87,7 +87,7 @@ const Blog = () => {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 0.3 }}
-          className="mt-6 flex items-center justify-center gap-2 text-gray-500 text-sm font-medium"
+          className="mt-6 flex items-center justify-center gap-2 text-low text-sm font-medium"
         >
           <PenLine size={16} className="text-adaptiv-orange" />
           {filteredPosts.length} article{filteredPosts.length !== 1 ? "s" : ""}
@@ -101,19 +101,21 @@ const Blog = () => {
         transition={{ delay: 0.2 }}
         className="max-w-5xl mx-auto mb-20"
       >
-        <div className="bg-white/5 backdrop-blur-xl border border-white/10 rounded-[24px] md:rounded-[32px] p-3 md:p-4 flex flex-col lg:flex-row items-center gap-4 md:gap-6 shadow-2xl">
+        <div className="glass-theme border border-theme rounded-[24px] md:rounded-[32px] p-3 md:p-4 flex flex-col lg:flex-row items-center gap-4 md:gap-6 shadow-2xl">
           <div className="w-full lg:flex-grow relative group">
             <Search
-              className="absolute left-5 top-1/2 -translate-y-1/2 text-gray-500 group-focus-within:text-adaptiv-orange transition-colors"
+              className="absolute left-5 top-1/2 -translate-y-1/2 text-low group-focus-within:text-adaptiv-orange transition-colors"
               size={20}
             />
             <input
               type="text"
-              className="w-full bg-black/20 border border-white/5 text-white pl-14 pr-6 py-4 rounded-2xl focus:outline-none focus:border-adaptiv-orange/40 transition-all font-poppins placeholder:text-gray-600"
+              className="w-full border border-theme text-high pl-14 pr-6 py-4 rounded-2xl focus:outline-none focus:border-adaptiv-orange/40 transition-all font-poppins placeholder:text-low/60"
+              style={{ backgroundColor: "var(--input-bg)" }}
               placeholder="Search articles by title, tag, or keyword..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               id="blog-search"
+              aria-label="Search blog articles"
             />
           </div>
           <div className="flex flex-wrap justify-center gap-2">
@@ -123,9 +125,17 @@ const Blog = () => {
                 onClick={() => setActiveTag(tag)}
                 className={`px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 ${
                   activeTag === tag
-                    ? "bg-adaptiv-orange text-white shadow-lg shadow-adaptiv-orange/20"
-                    : "bg-white/5 text-gray-400 border border-white/5 hover:bg-white/10 hover:text-white"
+                    ? "shadow-lg shadow-adaptiv-orange/20"
+                    : "glass-theme text-low hover:text-high"
                 }`}
+                style={
+                  activeTag === tag
+                    ? {
+                        backgroundColor: "var(--theme-color)",
+                        color: "var(--on-theme-text, #ffffff)",
+                      }
+                    : {}
+                }
                 id={`blog-filter-${tag.toLowerCase().replace(/\s+/g, "-")}`}
               >
                 {tag !== "All" && <Filter size={10} />}

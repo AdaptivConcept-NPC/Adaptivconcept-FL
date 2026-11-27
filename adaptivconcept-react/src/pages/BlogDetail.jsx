@@ -30,7 +30,7 @@ const renderContent = (content) => {
       const text = currentParagraph.join(' ');
       if (text.trim()) {
         elements.push(
-          <p key={key++} className="mb-6 text-gray-400 leading-[2] text-base md:text-lg font-poppins">
+          <p key={key++} className="mb-6 text-mid leading-[2] text-base md:text-lg font-poppins">
             {formatInlineText(text)}
           </p>
         );
@@ -52,13 +52,13 @@ const renderContent = (content) => {
       }
       if (match[2]) {
         parts.push(
-          <strong key={`b-${match.index}`} className="text-white font-bold">
+          <strong key={`b-${match.index}`} className="text-high font-bold">
             {match[2]}
           </strong>
         );
       } else if (match[3]) {
         parts.push(
-          <em key={`i-${match.index}`} className="text-gray-300 italic">
+          <em key={`i-${match.index}`} className="text-mid italic">
             {match[3]}
           </em>
         );
@@ -93,14 +93,14 @@ const renderContent = (content) => {
             <div className="w-10 h-10 rounded-2xl bg-adaptiv-orange/10 flex items-center justify-center text-adaptiv-orange flex-shrink-0">
               <BookOpen size={20} />
             </div>
-            <h3 className="text-xl md:text-2xl font-comfortaa font-bold text-white">
+            <h3 className="text-xl md:text-2xl font-comfortaa font-bold text-high">
               {text}
             </h3>
           </div>
         );
       } else {
         elements.push(
-          <h4 key={key++} className="text-lg font-bold text-white mb-4 mt-8">
+          <h4 key={key++} className="text-lg font-bold text-high mb-4 mt-8">
             {text}
           </h4>
         );
@@ -115,7 +115,7 @@ const renderContent = (content) => {
       elements.push(
         <div key={key++} className="flex gap-4 items-start mb-3 ml-4">
           <div className="mt-2.5 w-1.5 h-1.5 rounded-full bg-adaptiv-orange flex-shrink-0" />
-          <span className="text-gray-300 text-base leading-relaxed font-poppins">
+          <span className="text-mid text-base leading-relaxed font-poppins">
             {formatInlineText(itemText)}
           </span>
         </div>
@@ -190,11 +190,12 @@ const BlogDetail = () => {
       animate={{ opacity: 1, x: 0 }}
       exit={{ opacity: 0, x: -20 }}
       className="container mx-auto px-6 py-10 md:py-24 min-h-screen"
+      style={{ paddingTop: "120px" }}
     >
       {/* Back Button */}
       <button
         onClick={() => navigate(-1)}
-        className="group flex items-center gap-2 text-gray-400 hover:text-white transition-colors mb-12 font-medium"
+        className="group inline-flex items-center gap-2 text-mid hover:text-high transition-colors mb-12 font-medium glass-theme px-5 py-2.5 rounded-full"
       >
         <ChevronLeft
           size={20}
@@ -206,30 +207,29 @@ const BlogDetail = () => {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
         {/* Article Header */}
         <div className="lg:col-span-4">
-          <div className="border border-white/10 rounded-[24px] md:rounded-[40px] p-6 md:p-10 sticky top-28 group relative overflow-hidden"
-            style={{ backgroundColor: 'var(--glass-bg)' }}
+          <div className="glass-theme border border-theme rounded-[24px] md:rounded-[40px] p-6 md:p-10 sticky top-28 group relative overflow-hidden"
           >
             {/* Ambient glow */}
             <div className="absolute top-0 right-0 w-48 h-48 bg-adaptiv-orange/5 blur-[80px] rounded-full -mr-24 -mt-24 group-hover:bg-adaptiv-orange/10 transition-colors" />
 
             {/* Status */}
             {post.status === 'published' ? (
-              <span className="inline-block px-4 py-1.5 rounded-full bg-emerald-500/10 text-emerald-400 text-xs font-black tracking-widest mb-6">
+              <span className="inline-block px-4 py-1.5 rounded-full bg-emerald-500/15 text-emerald-400 text-xs font-black tracking-widest mb-6">
                 PUBLISHED
               </span>
             ) : (
-              <span className="inline-block px-4 py-1.5 rounded-full bg-amber-500/10 text-amber-400 text-xs font-black tracking-widest mb-6">
+              <span className="inline-block px-4 py-1.5 rounded-full bg-amber-500/15 text-amber-400 text-xs font-black tracking-widest mb-6">
                 QUEUED
               </span>
             )}
 
             {/* Title */}
-            <h1 className="text-2xl sm:text-3xl md:text-4xl font-comfortaa font-bold text-white mb-6 leading-tight">
+            <h1 className="text-2xl sm:text-3xl md:text-4xl font-comfortaa font-bold text-high mb-6 leading-tight">
               {post.title}
             </h1>
 
             {/* Date */}
-            <div className="flex items-center gap-2 text-gray-500 text-sm mb-6">
+            <div className="flex items-center gap-2 text-low text-sm mb-6">
               <Calendar size={16} className="text-adaptiv-orange" />
               {formattedDate}
             </div>
@@ -239,7 +239,7 @@ const BlogDetail = () => {
               {post.tags.map((tag) => (
                 <span
                   key={tag}
-                  className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-white/5 border border-white/5 text-xs text-gray-400 font-medium"
+                  className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-white/5 border border-theme text-xs text-low font-medium"
                 >
                   <Tag size={10} />
                   {tag}
@@ -283,33 +283,31 @@ const BlogDetail = () => {
 
         {/* Article Content */}
         <div className="lg:col-span-8">
-          <div className="border border-white/10 rounded-[24px] md:rounded-[40px] p-6 md:p-16"
-            style={{ backgroundColor: 'var(--glass-bg)' }}
-          >
+          <div className="glass-theme border border-theme rounded-[24px] md:rounded-[40px] p-6 md:p-16">
             <div className="flex items-center gap-4 mb-8">
               <div className="w-12 h-12 rounded-2xl bg-adaptiv-orange/10 flex items-center justify-center text-adaptiv-orange">
                 <BookOpen size={28} />
               </div>
-              <h3 className="text-xl md:text-3xl font-comfortaa font-bold text-white">
+              <h3 className="text-xl md:text-3xl font-comfortaa font-bold text-high">
                 Full Article
               </h3>
             </div>
 
-            <div className="w-full h-px bg-white/5 mb-12" />
+            <div className="w-full h-px bg-white/10 mb-12" />
 
             <div className="max-w-4xl">{renderContent(post.content)}</div>
 
             {/* Author Card */}
-            <div className="mt-16 bg-white/[0.02] border-l-4 border-adaptiv-orange p-6 md:p-8 rounded-r-2xl md:rounded-r-3xl">
+            <div className="mt-16 bg-white/[0.04] border-l-4 border-adaptiv-orange p-6 md:p-8 rounded-r-2xl md:rounded-r-3xl">
               <div className="flex items-center gap-4 mb-4">
                 <div className="w-12 h-12 rounded-full bg-adaptiv-orange/20 flex items-center justify-center text-adaptiv-orange font-bold text-lg">
                   TM
                 </div>
                 <div>
-                  <h5 className="text-white font-bold text-lg">
+                  <h5 className="text-high font-bold text-lg">
                     Thabang Mposula
                   </h5>
-                  <p className="text-gray-500 text-sm">
+                  <p className="text-low text-sm">
                     Senior Systems Developer | AI-Engineer · Adaptivconcept FL
                   </p>
                 </div>

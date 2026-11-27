@@ -96,11 +96,12 @@ const BackgroundWallpaper = () => {
         }}
       />
 
-      {/* Subtle darkening for content legibility - adjusted based on wash type */}
+      {/* Contrast scrim for content legibility while preserving the artwork */}
       <div className={`absolute inset-0 transition-opacity duration-1000 ${
-          themeColor.washType === 'light' ? 'bg-white/10' : 
-          themeColor.washType === 'white' ? 'bg-black/10' : 
-          themeColor.washType === 'coal' || themeColor.washType === 'none' ? 'bg-transparent opacity-0' : 'bg-black/40'
+          themeColor.washType === 'light' ? 'bg-white/25' : 
+          themeColor.washType === 'white' ? 'bg-black/45' : 
+          themeColor.washType === 'coal' ? 'bg-black/40' :
+          themeColor.washType === 'none' ? 'bg-black/35' : 'bg-black/45'
         }`} 
       />
     </div>
